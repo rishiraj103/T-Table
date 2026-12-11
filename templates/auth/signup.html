@@ -32,7 +32,11 @@
 
       <div class="divider-text">or sign up with email</div>
 
-      <form class="auth-form" action="verify-email.html" method="get">
+      <form class="auth-form" id="signup-form" method="post">
+        <div class="alert alert-error" role="alert" data-form-alert hidden>
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span data-form-alert-text></span>
+        </div>
         <div class="field">
           <label class="label" for="name">Full name</label>
           <div class="input-wrap">
@@ -51,12 +55,12 @@
           <label class="label" for="password">Password</label>
           <div class="input-wrap">
             <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            <input class="input input-lg" id="password" name="password" type="password" value="correcthorse9" autocomplete="new-password" required />
+            <input class="input input-lg" id="password" name="password" type="password" minlength="8" autocomplete="new-password" required />
             <button class="btn btn-ghost btn-icon btn-sm input-suffix" type="button" aria-label="Show password"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
-          <!-- Strength meter: swap .s1 / .s2 / .s3 / (all four = .s4 if you add it) -->
-          <div class="strength s3 mt-4"><i></i><i></i><i></i><i></i></div>
-          <div class="strength-label"><span>At least 8 characters, with a number</span><b>Strong</b></div>
+          <!-- Strength meter: signup.js sets .s1 to .s4 as the user types -->
+          <div class="strength mt-4"><i></i><i></i><i></i><i></i></div>
+          <div class="strength-label"><span>At least 8 characters, with a number</span><b></b></div>
         </div>
         <label class="check-row"><input class="checkbox" type="checkbox" required /> <span>I agree to the <a class="link" href="#">Terms of Service</a> and <a class="link" href="#">Privacy Policy</a>.</span></label>
         <button class="btn btn-primary btn-block" type="submit">Create account</button>
@@ -72,5 +76,6 @@
     <a href="#">Terms</a>
     <a href="#">Help</a>
   </footer>
+  <script type="module" src="{% static 'js/signup.js' %}"></script>
 </body>
 </html>

@@ -83,6 +83,8 @@
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
+/* The `hidden` attribute must win over component display rules like .alert's flex. */
+[hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body {

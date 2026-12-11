@@ -51,11 +51,14 @@ body.auth::before {
 /* Password strength meter */
 .strength { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .strength i { height: 3px; border-radius: 2px; background: var(--bg-4); }
+.strength.s4 i { background: var(--green); }
 .strength.s3 i:nth-child(-n+3) { background: var(--green); }
 .strength.s2 i:nth-child(-n+2) { background: var(--yellow); }
 .strength.s1 i:nth-child(1) { background: var(--red); }
 .strength-label { display: flex; justify-content: space-between; font-size: var(--fs-sm); color: var(--text-4); }
 .strength-label b { font-weight: 500; color: var(--green); }
+.strength-label b[data-level="1"] { color: var(--red); }
+.strength-label b[data-level="2"] { color: var(--yellow); }
 
 /* Password requirements */
 .reqs { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--r-md); background: var(--bg-2); border: 1px solid var(--border-subtle); }
