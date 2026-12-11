@@ -1,4 +1,4 @@
-# Timetable UI
+# T-Table
 
 Static screens for **Timetable**, a minimal weekly planner. Dark theme, Linear-inspired.
 
