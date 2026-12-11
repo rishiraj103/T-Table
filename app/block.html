@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operating Systems · Timetable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/app.css" />
+</head>
+<body class="app-body">
+<div class="app">
+
+  <!-- ============ Sidebar (shared across all app screens) ============ -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <details class="dropdown">
+        <summary class="ws-btn">
+          <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h9M5 17h5"/></svg></span>
+          Timetable
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="menu menu-left">
+          <div class="menu-label">alex@example.com</div>
+          <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="../auth/login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
+        </div>
+      </details>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#search" data-tip="Search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    </div>
+
+    <a class="compose" href="block-form.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      New block
+      <span class="kbd">C</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-item" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="label-long">Home</span></a>
+      <a class="nav-item" href="timetables.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span class="label-long">Timetables</span><span class="count">3</span></a>
+      <a class="nav-item" href="insights.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span class="label-long">Insights</span></a>
+    </nav>
+
+    <div class="nav-section">
+      <div class="nav-section-title">
+        Your timetables
+        <a href="timetable-form.html" aria-label="New timetable"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+      </div>
+      <a class="nav-item is-active" href="timetable.html"><span class="dot-sq" style="--c: var(--purple)"></span>Semester 5</a>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--green)"></span>Gym split</a>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--orange)"></span>Side project</a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="streak-chip">
+        <svg class="icon flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-7 0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C6.5 9 5 11.5 5 15c0 4.2 3 7 7 7z"/></svg>
+        <div class="grow">
+          <div class="strong text-sm">12-day streak</div>
+          <div class="faint text-xs">Best: 21 days</div>
+        </div>
+      </div>
+      <details class="dropdown">
+        <summary class="user-btn">
+          <span class="avatar">AR</span>
+          <span class="name">Alex Rivera</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="menu menu-left menu-up">
+          <a class="menu-item" href="profile.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
+          <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="../auth/login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs">
+        <a href="timetables.html" class="hide-sm">Timetables</a>
+        <span class="sep hide-sm">/</span>
+        <a href="timetable.html"><span class="dot-sq" style="--c: var(--purple)"></span>Semester 5</a>
+        <span class="sep">/</span>
+        <span class="current truncate">Operating Systems</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-secondary btn-sm" href="block-form.html"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Edit</a>
+        <details class="dropdown">
+          <summary class="btn btn-ghost btn-icon btn-sm" aria-label="Block actions"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></summary>
+          <div class="menu">
+            <a class="menu-item" href="block-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Edit block<span class="kbd">E</span></a>
+            <a class="menu-item" href="#"><svg class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Duplicate</a>
+            <a class="menu-item" href="#move-block"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Move to timetable…</a>
+            <a class="menu-item" href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Copy link</a>
+            <div class="menu-sep"></div>
+            <a class="menu-item is-danger" href="#delete-block"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg>Delete block</a>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="split">
+        <!-- ===== Main column ===== -->
+        <div class="split-main">
+          <div class="row gap-12">
+            <span class="tt-icon" style="--c: var(--purple)"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></span>
+            <span class="badge badge-purple">Lecture</span>
+            <span class="badge"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>Weekly</span>
+          </div>
+          <h1 class="title-xl mt-16">Operating Systems</h1>
+          <div class="prose mt-8">
+            <p>CS-501 with Prof. Mehta. Covers processes, threads, CPU scheduling, memory management and file systems.</p>
+            <p>Bring the printed slides. Mid-term on <code>Dec 14</code> covers chapters 3 – 7.</p>
+          </div>
+
+          <!-- Tasks (nested under this block) -->
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">
+                Tasks <span class="count">2 / 3</span>
+                <span class="ring" style="--v: 66; --c: var(--purple)"></span>
+              </h2>
+              <a class="btn btn-ghost btn-sm" href="#new-task"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New task</a>
+            </div>
+            <div class="list">
+              <div class="list-row">
+                <input class="check-circle is-progress" type="checkbox" aria-label="Mark done" />
+                <span class="priority p-high"><i></i><i></i><i></i></span>
+                <a class="title" href="task.html">Read chapter 6: CPU scheduling</a>
+                <div class="meta">
+                  <span class="row gap-4 hide-xs"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>2/4</span>
+                  <span class="row gap-4 hide-xs"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6L15 6.6"/></svg>2</span>
+                  <span class="badge badge-orange">Tomorrow</span>
+                  <div class="row-actions">
+                    <a class="btn btn-ghost btn-icon btn-sm" href="task.html" aria-label="Edit task"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></a>
+                    <a class="btn btn-ghost btn-icon btn-sm" href="#delete-task" aria-label="Delete task"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+                  </div>
+                </div>
+              </div>
+              <div class="list-row is-done">
+                <input class="check-circle" type="checkbox" checked aria-label="Mark not done" />
+                <span class="priority p-med"><i></i><i></i><i></i></span>
+                <a class="title" href="task.html">Print lecture slides for week 12</a>
+                <div class="meta">
+                  <span class="faint hide-xs">Done Nov 30</span>
+                  <div class="row-actions">
+                    <a class="btn btn-ghost btn-icon btn-sm" href="task.html" aria-label="Edit task"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></a>
+                    <a class="btn btn-ghost btn-icon btn-sm" href="#delete-task" aria-label="Delete task"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+                  </div>
+                </div>
+              </div>
+              <div class="list-row is-done">
+                <input class="check-circle" type="checkbox" checked aria-label="Mark not done" />
+                <span class="priority p-low"><i></i><i></i><i></i></span>
+                <a class="title" href="task.html">Solve problem set 4 (scheduling)</a>
+                <div class="meta">
+                  <span class="row gap-4 hide-xs"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6L15 6.6"/></svg>1</span>
+                  <span class="faint hide-xs">Done Nov 28</span>
+                  <div class="row-actions">
+                    <a class="btn btn-ghost btn-icon btn-sm" href="task.html" aria-label="Edit task"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></a>
+                    <a class="btn btn-ghost btn-icon btn-sm" href="#delete-task" aria-label="Delete task"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+                  </div>
+                </div>
+              </div>
+              <!-- Quick-add: type a title and press Enter -->
+              <form class="add-inline" action="block.html" method="get" style="border-top: 1px solid var(--border-subtle)">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                <input class="input-bare grow" type="text" name="title" placeholder="Add a task and press Enter…" />
+                <span class="kbd hide-sm">↵</span>
+              </form>
+            </div>
+          </section>
+
+          <!-- Attachments (nested under this block) -->
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">Attachments <span class="count">5</span></h2>
+              <label class="btn btn-ghost btn-sm" style="position: relative">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Upload
+                <input type="file" multiple style="position: absolute; inset: 0; opacity: 0; cursor: pointer" />
+              </label>
+            </div>
+            <div class="attachments">
+              <div class="attachment">
+                <a class="attachment-thumb img" href="#preview" style="--thumb: url('../assets/whiteboard.svg')" aria-label="Preview whiteboard.jpg"></a>
+                <div class="attachment-meta"><b>whiteboard-ch3.jpg</b><span>1.2 MB · Nov 24</span></div>
+                <div class="att-actions">
+                  <a class="btn btn-icon btn-sm" href="#" aria-label="Download"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></a>
+                  <a class="btn btn-icon btn-sm" href="#delete-attachment" aria-label="Delete"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+                </div>
+              </div>
+              <div class="attachment">
+                <a class="attachment-thumb img" href="#preview" style="--thumb: url('../assets/notes.svg')" aria-label="Preview notes.png"></a>
+                <div class="attachment-meta"><b>lecture-notes-wk11.png</b><span>860 KB · Nov 26</span></div>
+                <div class="att-actions">
+                  <a class="btn btn-icon btn-sm" href="#" aria-label="Download"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></a>
+                  <a class="btn btn-icon btn-sm" href="#delete-attachment" aria-label="Delete"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+                </div>
+              </div>
+              <div class="attachment">
+                <a class="attachment-thumb" href="#"><span class="file-ext" style="--c: #c94545">PDF</span></a>
+                <div class="attachment-meta"><b>OS-syllabus-2026.pdf</b><span>240 KB · Aug 3</span></div>
+                <div class="att-actions">
+                  <a class="btn btn-icon btn-sm" href="#" aria-label="Download"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></a>
+                  <a class="btn btn-icon btn-sm" href="#delete-attachment" aria-label="Delete"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+                </div>
+              </div>
+              <div class="attachment">
+                <a class="attachment-thumb" href="#"><span class="file-ext" style="--c: #2f6fd6">PPTX</span></a>
+                <div class="attachment-meta"><b>week12-slides.pptx</b><span>4.8 MB · Nov 30</span></div>
+                <div class="att-actions">
+                  <a class="btn btn-icon btn-sm" href="#" aria-label="Download"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></a>
+                  <a class="btn btn-icon btn-sm" href="#delete-attachment" aria-label="Delete"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+                </div>
+              </div>
+              <div class="attachment">
+                <a class="attachment-thumb" href="#"><span class="file-ext" style="--c: #5a5e66">ZIP</span></a>
+                <div class="attachment-meta"><b>lab-starter-code.zip</b><span>3.1 MB · Nov 12</span></div>
+                <div class="att-actions">
+                  <a class="btn btn-icon btn-sm" href="#" aria-label="Download"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></a>
+                  <a class="btn btn-icon btn-sm" href="#delete-attachment" aria-label="Delete"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+                </div>
+              </div>
+            </div>
+            <label class="dropzone mt-16" style="padding: 18px 16px; flex-direction: row">
+              <input type="file" multiple accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.zip" />
+              <svg class="icon" viewBox="0 0 24 24"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6L15 6.6"/></svg>
+              <span class="text-sm">Drop files here or <span class="link">browse</span> · Images, PDF, docs up to 25 MB</span>
+            </label>
+          </section>
+
+          <!-- Activity -->
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">Activity</h2>
+            </div>
+            <div class="activity">
+              <div class="activity-item">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+                <span><b>You</b> created this block · Aug 3</span>
+              </div>
+              <div class="activity-item">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6L15 6.6"/></svg></span>
+                <span><b>You</b> attached <b>week12-slides.pptx</b> · Nov 30</span>
+              </div>
+              <div class="activity-item">
+                <span class="activity-icon"><svg class="icon" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>
+                <span><b>You</b> completed <a class="link" href="task.html">Print lecture slides for week 12</a> · Nov 30</span>
+              </div>
+              <div class="activity-item">
+                <span class="avatar avatar-sm">AR</span>
+                <div class="comment">
+                  <div class="comment-head"><b class="text-sm">Alex Rivera</b><span class="faint text-xs">Dec 1</span></div>
+                  <p>Room changed to 204 from next week — update the location for all occurrences.</p>
+                </div>
+              </div>
+              <form class="composer" action="block.html" method="get">
+                <textarea class="textarea" name="comment" placeholder="Leave a note…"></textarea>
+                <div class="composer-foot">
+                  <label class="btn btn-ghost btn-icon btn-sm" style="position: relative" aria-label="Attach file">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6L15 6.6"/></svg>
+                    <input type="file" style="position: absolute; inset: 0; opacity: 0; cursor: pointer" />
+                  </label>
+                  <button class="btn btn-secondary btn-sm" type="submit">Comment</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===== Properties rail ===== -->
+        <aside class="split-rail">
+          <div class="stack">
+            <div class="eyebrow">Properties</div>
+            <div class="prop"><span class="prop-key">Timetable</span><a class="prop-val" href="timetable.html"><span class="dot-sq" style="--c: var(--purple)"></span>Semester 5</a></div>
+            <div class="prop"><span class="prop-key">Days</span><span class="prop-val">Mon, Wed, Fri</span></div>
+            <div class="prop"><span class="prop-key">Time</span><span class="prop-val mono">09:00 – 10:30</span></div>
+            <div class="prop"><span class="prop-key">Repeats</span><span class="prop-val">Every week</span></div>
+            <div class="prop"><span class="prop-key">Location</span><span class="prop-val"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Room 204</span></div>
+            <div class="prop"><span class="prop-key">Category</span><span class="prop-val"><span class="dot" style="--c: var(--purple)"></span>Lecture</span></div>
+            <div class="prop"><span class="prop-key">Reminder</span><span class="prop-val"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>10 min before</span></div>
+          </div>
+          <hr />
+          <div class="stack">
+            <div class="eyebrow">This block</div>
+            <div class="row between text-sm"><span class="muted">Attended</span><span>31 / 34 sessions</span></div>
+            <div class="progress"><span style="--v: 91%; --c: var(--green)"></span></div>
+            <div class="row between text-sm mt-8"><span class="muted">Tasks done</span><span>2 / 3</span></div>
+            <div class="progress"><span style="--v: 66%; --c: var(--purple)"></span></div>
+          </div>
+          <hr />
+          <div class="stack text-sm faint">
+            <span>Created Aug 3, 2026</span>
+            <span>Updated Dec 1, 2026</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ===================== Modals ===================== -->
+
+<!-- New task (create) -->
+<div class="modal" id="new-task" role="dialog" aria-modal="true" aria-labelledby="new-task-title">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <form class="modal-dialog modal-lg editor" action="task.html" method="get" style="padding: 0">
+    <div class="editor-head">
+      <span class="dot-sq" style="--c: var(--purple)"></span>Semester 5
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      Operating Systems
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      <span class="strong" id="new-task-title">New task</span>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#" style="margin-left: auto" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </div>
+    <div class="editor-body">
+      <input class="input-bare editor-title" type="text" name="title" placeholder="Task title" autofocus />
+      <textarea class="input-bare editor-desc" name="description" placeholder="Add description…"></textarea>
+    </div>
+    <div class="editor-props">
+      <label class="prop-pill"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>
+        <select name="status"><option>Todo</option><option>In progress</option><option>Done</option></select></label>
+      <label class="prop-pill"><span class="priority p-med"><i></i><i></i><i></i></span>
+        <select name="priority"><option>No priority</option><option>Urgent</option><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+      <label class="prop-pill"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+        <input type="date" name="due" value="2026-12-04" /></label>
+    </div>
+    <div class="editor-section">
+      <label class="dropzone" style="padding: 16px; flex-direction: row">
+        <input type="file" name="files" multiple />
+        <svg class="icon" viewBox="0 0 24 24"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6L15 6.6"/></svg>
+        <span class="text-sm">Attach images or files</span>
+      </label>
+    </div>
+    <div class="editor-foot">
+      <label class="row text-sm muted"><span class="switch"><input type="checkbox" /></span>Create more</label>
+      <div class="row">
+        <a class="btn btn-secondary btn-sm" href="#">Cancel</a>
+        <button class="btn btn-primary btn-sm" type="submit">Create task</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Image preview (lightbox) -->
+<div class="modal" id="preview" role="dialog" aria-modal="true" aria-label="Image preview" style="padding-top: 6vh">
+  <a class="modal-backdrop" href="#" aria-label="Close" style="background: rgba(0,0,0,0.85)"></a>
+  <div class="modal-dialog" style="max-width: 860px; background: var(--bg-1)">
+    <div class="modal-header" style="padding-bottom: 12px">
+      <div class="row"><b class="text-md">whiteboard-ch3.jpg</b><span class="faint text-sm">1.2 MB · uploaded Nov 24</span></div>
+      <div class="row">
+        <a class="btn btn-ghost btn-icon btn-sm" href="#" aria-label="Download"><svg class="icon" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></a>
+        <a class="btn btn-ghost btn-icon btn-sm" href="#delete-attachment" aria-label="Delete"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+        <a class="btn btn-ghost btn-icon btn-sm" href="#" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      </div>
+    </div>
+    <img src="../assets/whiteboard.svg" alt="Whiteboard sketch of process states" style="width: 100%; border-top: 1px solid var(--border); border-radius: 0 0 var(--r-lg) var(--r-lg)" />
+  </div>
+</div>
+
+<!-- Move block -->
+<div class="modal" id="move-block" role="dialog" aria-modal="true" aria-labelledby="move-title">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 class="h3" id="move-title">Move to timetable</h2>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </div>
+    <div class="modal-body stack">
+      <p class="muted">Tasks and attachments move with the block.</p>
+      <div class="list">
+        <label class="list-row"><input class="checkbox" type="radio" name="dest" checked disabled /><span class="dot-sq" style="--c: var(--purple)"></span><span class="title">Semester 5</span><span class="faint text-sm">Current</span></label>
+        <label class="list-row"><input class="checkbox" type="radio" name="dest" /><span class="dot-sq" style="--c: var(--green)"></span><span class="title">Gym split</span></label>
+        <label class="list-row"><input class="checkbox" type="radio" name="dest" /><span class="dot-sq" style="--c: var(--orange)"></span><span class="title">Side project</span></label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a class="btn btn-secondary" href="#">Cancel</a>
+      <a class="btn btn-primary" href="block.html">Move block</a>
+    </div>
+  </div>
+</div>
+
+<!-- Delete task -->
+<div class="modal" id="delete-task" role="dialog" aria-modal="true" aria-labelledby="del-task-title">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <div class="modal-dialog">
+    <div class="modal-header"><h2 class="h3" id="del-task-title">Delete task?</h2></div>
+    <div class="modal-body"><p class="muted">“Read chapter 6: CPU scheduling”, its 4 subtasks and 2 attachments will be deleted. This can't be undone.</p></div>
+    <div class="modal-footer">
+      <a class="btn btn-secondary" href="#">Cancel</a>
+      <a class="btn btn-danger-solid" href="block.html">Delete task</a>
+    </div>
+  </div>
+</div>
+
+<!-- Delete attachment -->
+<div class="modal" id="delete-attachment" role="dialog" aria-modal="true" aria-labelledby="del-att-title">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <div class="modal-dialog">
+    <div class="modal-header"><h2 class="h3" id="del-att-title">Remove attachment?</h2></div>
+    <div class="modal-body">
+      <div class="file-row">
+        <span class="attachment-thumb img" style="--thumb: url('../assets/whiteboard.svg'); width: 40px; height: 32px; border-radius: 4px"></span>
+        <div class="grow"><b>whiteboard-ch3.jpg</b><span>1.2 MB</span></div>
+      </div>
+      <p class="muted mt-16">The file will be permanently deleted from storage.</p>
+    </div>
+    <div class="modal-footer">
+      <a class="btn btn-secondary" href="#">Cancel</a>
+      <a class="btn btn-danger-solid" href="block.html">Remove</a>
+    </div>
+  </div>
+</div>
+
+<!-- Delete block -->
+<div class="modal" id="delete-block" role="dialog" aria-modal="true" aria-labelledby="del-block-title">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <div class="modal-dialog">
+    <div class="modal-header"><h2 class="h3" id="del-block-title">Delete block?</h2></div>
+    <div class="modal-body stack-lg">
+      <p class="muted">“Operating Systems” will be removed from Semester 5, along with its 3 tasks and 5 attachments.</p>
+      <div class="segmented">
+        <label><input type="radio" name="scope" checked /><span>All occurrences</span></label>
+        <label><input type="radio" name="scope" /><span>Only Wed, Dec 2</span></label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a class="btn btn-secondary" href="#">Cancel</a>
+      <a class="btn btn-danger-solid" href="timetable.html">Delete block</a>
+    </div>
+  </div>
+</div>
+<!-- Search / command palette (opened from the sidebar search button) -->
+<div class="modal" id="search" role="dialog" aria-modal="true" aria-label="Search">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <div class="modal-dialog modal-lg" style="overflow: hidden">
+    <div class="row" style="padding: 4px 14px; border-bottom: 1px solid var(--border)">
+      <svg class="icon" viewBox="0 0 24 24" style="color: var(--text-4)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="input-bare text-lg" style="height: 48px" type="search" placeholder="Search timetables, blocks, tasks…" value="sched" autofocus />
+      <span class="kbd">Esc</span>
+    </div>
+    <div style="padding: 6px; max-height: 360px; overflow-y: auto">
+      <div class="menu-label">Tasks</div>
+      <a class="menu-item" href="task.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>Read chapter 6: CPU <b>sched</b>uling<span class="faint text-sm" style="margin-left: auto">Operating Systems</span></a>
+      <a class="menu-item" href="task.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Solve problem set 4 (<b>sched</b>uling)<span class="faint text-sm" style="margin-left: auto">Operating Systems</span></a>
+      <div class="menu-label">Blocks</div>
+      <a class="menu-item" href="block.html"><span class="dot-sq" style="--c: var(--purple)"></span>Operating Systems<span class="faint text-sm" style="margin-left: auto">Mon · Wed · Fri 09:00</span></a>
+      <div class="menu-label">Actions</div>
+      <a class="menu-item" href="block-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New block<span class="kbd">C</span></a>
+      <a class="menu-item" href="timetable-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>New timetable</a>
+      <a class="menu-item" href="insights.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Go to Insights<span class="kbd">G</span></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

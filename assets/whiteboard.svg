@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect width="320" height="200" fill="#1e2a26"/>
+  <rect x="8" y="8" width="304" height="184" fill="none" stroke="#3d4f48" stroke-width="2"/>
+  <g fill="none" stroke="#e8efe9" stroke-width="2" stroke-linecap="round" opacity="0.85">
+    <rect x="30" y="40" width="60" height="30" rx="4"/><rect x="130" y="40" width="60" height="30" rx="4"/><rect x="230" y="40" width="60" height="30" rx="4"/>
+    <rect x="130" y="120" width="60" height="30" rx="4"/>
+    <path d="M90 55h40M190 55h40M160 70v50M230 70l-40 55"/>
+    <path d="M124 51l6 4-6 4M224 51l6 4-6 4M156 114l4 6 4-6"/>
+  </g>
+  <g fill="#e8efe9" font-family="Comic Sans MS, Chalkboard, sans-serif" font-size="11" opacity="0.8">
+    <text x="42" y="59">new</text><text x="138" y="59">ready</text><text x="236" y="59">running</text><text x="136" y="139">waiting</text>
+    <text x="30" y="178" fill="#f2c94c">Process states — ch. 3</text>
+  </g>
+</svg>
