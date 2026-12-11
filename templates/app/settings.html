@@ -1,0 +1,445 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings · Timetable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/insights.css' %}" />
+</head>
+<body class="app-body">
+<div class="app">
+
+  <!-- ============ Sidebar (shared across all app screens) ============ -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <details class="dropdown">
+        <summary class="ws-btn">
+          <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h9M5 17h5"/></svg></span>
+          Timetable
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="menu menu-left">
+          <div class="menu-label">alex@example.com</div>
+          <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="../auth/login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
+        </div>
+      </details>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#search" data-tip="Search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    </div>
+
+    <a class="compose" href="block-form.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      New block
+      <span class="kbd">C</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-item" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="label-long">Home</span></a>
+      <a class="nav-item" href="timetables.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span class="label-long">Timetables</span><span class="count">3</span></a>
+      <a class="nav-item" href="insights.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span class="label-long">Insights</span></a>
+    </nav>
+
+    <div class="nav-section">
+      <div class="nav-section-title">
+        Your timetables
+        <a href="timetable-form.html" aria-label="New timetable"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+      </div>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--purple)"></span>Semester 5</a>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--green)"></span>Gym split</a>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--orange)"></span>Side project</a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="streak-chip">
+        <svg class="icon flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-7 0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C6.5 9 5 11.5 5 15c0 4.2 3 7 7 7z"/></svg>
+        <div class="grow">
+          <div class="strong text-sm">12-day streak</div>
+          <div class="faint text-xs">Best: 21 days</div>
+        </div>
+      </div>
+      <details class="dropdown">
+        <summary class="user-btn">
+          <span class="avatar">AR</span>
+          <span class="name">Alex Rivera</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="menu menu-left menu-up">
+          <a class="menu-item" href="profile.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
+          <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="../auth/login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs"><span class="current">Settings</span></div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="profile.html"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>View profile</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="h1">Settings</h1>
+            <p>Manage your account, sign-in methods and preferences.</p>
+          </div>
+        </div>
+
+        <div class="settings">
+          <nav class="settings-nav" aria-label="Settings sections">
+            <a class="is-active" href="#account"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</a>
+            <a href="#security"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Security</a>
+            <a href="#connected"><svg class="icon" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Connected accounts</a>
+            <a href="#notifications"><svg class="icon" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>Notifications</a>
+            <a href="#appearance"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Appearance</a>
+            <a class="is-danger" href="#danger"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg>Danger zone</a>
+          </nav>
+
+          <div>
+            <!-- Account -->
+            <section class="settings-section" id="account">
+              <h2 class="h3">Account</h2>
+              <p class="section-desc">Your basic account details.</p>
+              <div class="card">
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Email</div>
+                    <div class="d">alex@example.com · <span style="color: var(--green)">Verified</span></div>
+                  </div>
+                  <a class="btn btn-secondary btn-sm" href="#change-email">Change</a>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Display name</div>
+                    <div class="d">Shown on your profile and activity.</div>
+                  </div>
+                  <input class="input" value="Alex Rivera" aria-label="Display name" />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Username</div>
+                    <div class="d">timetable.app/@alexr</div>
+                  </div>
+                  <input class="input" value="alexr" aria-label="Username" />
+                </div>
+              </div>
+              <div class="row mt-16" style="justify-content: flex-end"><button class="btn btn-primary btn-sm" type="button">Save</button></div>
+            </section>
+
+            <!-- Security -->
+            <section class="settings-section" id="security">
+              <h2 class="h3">Security</h2>
+              <p class="section-desc">Password, two-factor authentication and active sessions.</p>
+
+              <form class="card" action="#">
+                <div class="card-header"><div class="card-title">Change password</div></div>
+                <div class="card-body form-grid">
+                  <div class="field full">
+                    <label class="label" for="s-cur">Current password</label>
+                    <input class="input" id="s-cur" type="password" autocomplete="current-password" placeholder="••••••••" />
+                  </div>
+                  <div class="field">
+                    <label class="label" for="s-new">New password</label>
+                    <input class="input" id="s-new" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+                  </div>
+                  <div class="field">
+                    <label class="label" for="s-confirm">Confirm new password</label>
+                    <input class="input" id="s-confirm" type="password" autocomplete="new-password" placeholder="Repeat new password" />
+                  </div>
+                  <div class="full stack gap-4">
+                    <div class="progress"><span style="--v: 66%; --c: var(--yellow)"></span></div>
+                    <span class="hint">Strength: fair — add a symbol to make it stronger.</span>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <a class="link text-sm" href="../auth/forgot-password.html" style="margin-right: auto">Forgot your password?</a>
+                  <button class="btn btn-primary btn-sm" type="submit">Update password</button>
+                </div>
+              </form>
+
+              <div class="card mt-16">
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Two-factor authentication</div>
+                    <div class="d">Require a code from an authenticator app when you log in.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" aria-label="Two-factor authentication" /></label>
+                </div>
+              </div>
+
+              <div class="card mt-16">
+                <div class="card-header">
+                  <div class="card-title">Active sessions</div>
+                  <button class="btn btn-ghost btn-sm" type="button">Log out other sessions</button>
+                </div>
+                <div class="setting-row">
+                  <div class="row gap-12">
+                    <span class="provider-logo"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+                    <div>
+                      <div class="k row">Chrome on macOS <span class="badge badge-green">This device</span></div>
+                      <div class="d">Bengaluru, IN · Active now</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="row gap-12">
+                    <span class="provider-logo"><svg class="icon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+                    <div>
+                      <div class="k">Safari on iPhone</div>
+                      <div class="d">Bengaluru, IN · 3 hours ago</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" type="button">Revoke</button>
+                </div>
+                <div class="setting-row">
+                  <div class="row gap-12">
+                    <span class="provider-logo"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+                    <div>
+                      <div class="k">Firefox on Windows</div>
+                      <div class="d">Pune, IN · Nov 24</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" type="button">Revoke</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Connected accounts -->
+            <section class="settings-section" id="connected">
+              <h2 class="h3">Connected accounts</h2>
+              <p class="section-desc">Sign in faster with a provider. You can always use your email and password.</p>
+              <div class="card">
+                <div class="setting-row">
+                  <div class="row gap-12">
+                    <span class="provider-logo"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span>
+                    <div>
+                      <div class="k row">Google <span class="badge badge-green">Connected</span></div>
+                      <div class="d">alex@example.com</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" type="button">Disconnect</button>
+                </div>
+                <div class="setting-row">
+                  <div class="row gap-12">
+                    <span class="provider-logo"><svg viewBox="0 0 24 24"><path fill="#f7f8f8" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>
+                    <div>
+                      <div class="k">GitHub</div>
+                      <div class="d">Not connected</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" type="button">Connect</button>
+                </div>
+                <div class="setting-row">
+                  <div class="row gap-12">
+                    <span class="provider-logo"><svg viewBox="0 0 24 24"><path fill="#f7f8f8" d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.47-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28z"/></svg></span>
+                    <div>
+                      <div class="k">Apple</div>
+                      <div class="d">Not connected</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" type="button">Connect</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Notifications -->
+            <section class="settings-section" id="notifications">
+              <h2 class="h3">Notifications</h2>
+              <p class="section-desc">Choose what we email you about and when.</p>
+              <div class="card">
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Daily digest</div>
+                    <div class="d">A summary of today's blocks and due tasks at 7:00 am.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" checked aria-label="Daily digest" /></label>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Block reminders</div>
+                    <div class="d">Get notified before a block starts.</div>
+                  </div>
+                  <div class="row gap-12">
+                    <select class="select" aria-label="Reminder time">
+                      <option>5 min before</option>
+                      <option selected>10 min before</option>
+                      <option>30 min before</option>
+                      <option>1 hour before</option>
+                    </select>
+                    <label class="switch"><input type="checkbox" checked aria-label="Block reminders" /></label>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Streak at risk</div>
+                    <div class="d">A nudge at 8:00 pm if you haven't completed a task today.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" checked aria-label="Streak at risk" /></label>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Weekly insights</div>
+                    <div class="d">Your stats for the week, every Sunday evening.</div>
+                  </div>
+                  <label class="switch"><input type="checkbox" aria-label="Weekly insights" /></label>
+                </div>
+              </div>
+            </section>
+
+            <!-- Appearance -->
+            <section class="settings-section" id="appearance">
+              <h2 class="h3">Appearance</h2>
+              <p class="section-desc">Customise how Timetable looks and how weeks are laid out.</p>
+              <div class="card">
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Theme</div>
+                    <div class="d">Light theme is coming soon.</div>
+                  </div>
+                  <div class="segmented" role="radiogroup" aria-label="Theme">
+                    <label><input type="radio" name="theme" checked /><span>Dark</span></label>
+                    <label><input type="radio" name="theme" /><span>Light</span></label>
+                    <label><input type="radio" name="theme" /><span>System</span></label>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Week starts on</div>
+                    <div class="d">First column in the weekly view.</div>
+                  </div>
+                  <select class="select" aria-label="Week starts on">
+                    <option selected>Monday</option>
+                    <option>Sunday</option>
+                  </select>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Time format</div>
+                    <div class="d">Used across the app and in emails.</div>
+                  </div>
+                  <div class="segmented" role="radiogroup" aria-label="Time format">
+                    <label><input type="radio" name="timefmt" /><span>12h</span></label>
+                    <label><input type="radio" name="timefmt" checked /><span>24h</span></label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Danger zone -->
+            <section class="settings-section" id="danger">
+              <h2 class="h3">Danger zone</h2>
+              <p class="section-desc">Export your data or permanently delete your account.</p>
+              <div class="card danger-card">
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Export data</div>
+                    <div class="d">Download all timetables, blocks, tasks and attachments as a .zip.</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" type="button"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Export</button>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="k">Delete account</div>
+                    <div class="d">Permanently removes your account and everything in it. This can't be undone.</div>
+                  </div>
+                  <a class="btn btn-danger btn-sm" href="#delete-account">Delete account</a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ Change email modal (#change-email) ============ -->
+<div class="modal" id="change-email" role="dialog" aria-modal="true" aria-labelledby="change-email-title">
+  <a class="modal-backdrop" href="#account" aria-label="Close"></a>
+  <form class="modal-dialog" action="#">
+    <div class="modal-header">
+      <h2 class="h3" id="change-email-title">Change email</h2>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#account" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </div>
+    <div class="modal-body stack-lg">
+      <p class="muted">We'll send a verification link to your new address. Your email won't change until you confirm it.</p>
+      <div class="field">
+        <label class="label" for="ce-new">New email</label>
+        <input class="input" id="ce-new" type="email" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label class="label" for="ce-pass">Current password</label>
+        <input class="input" id="ce-pass" type="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a class="btn btn-ghost" href="#account">Cancel</a>
+      <button class="btn btn-primary" type="submit">Send verification</button>
+    </div>
+  </form>
+</div>
+
+<!-- ============ Delete account modal (#delete-account) ============ -->
+<div class="modal" id="delete-account" role="dialog" aria-modal="true" aria-labelledby="delete-account-title">
+  <a class="modal-backdrop" href="#danger" aria-label="Close"></a>
+  <form class="modal-dialog" action="#">
+    <div class="modal-header">
+      <h2 class="h3" id="delete-account-title">Delete account?</h2>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#danger" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </div>
+    <div class="modal-body stack-lg">
+      <div class="alert alert-error">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <div>This permanently deletes <b>3 timetables</b>, <b>41 blocks</b>, <b>412 tasks</b> and <b>27 attachments</b>. It can't be undone.</div>
+      </div>
+      <div class="field">
+        <label class="label" for="da-confirm">Type <span class="mono strong">delete my account</span> to confirm</label>
+        <input class="input" id="da-confirm" placeholder="delete my account" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="label" for="da-pass">Password</label>
+        <input class="input" id="da-pass" type="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a class="btn btn-ghost" href="#danger">Cancel</a>
+      <button class="btn btn-danger-solid" type="submit">Delete account</button>
+    </div>
+  </form>
+</div>
+<!-- Search / command palette (opened from the sidebar search button) -->
+<div class="modal" id="search" role="dialog" aria-modal="true" aria-label="Search">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <div class="modal-dialog modal-lg" style="overflow: hidden">
+    <div class="row" style="padding: 4px 14px; border-bottom: 1px solid var(--border)">
+      <svg class="icon" viewBox="0 0 24 24" style="color: var(--text-4)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="input-bare text-lg" style="height: 48px" type="search" placeholder="Search timetables, blocks, tasks…" value="sched" autofocus />
+      <span class="kbd">Esc</span>
+    </div>
+    <div style="padding: 6px; max-height: 360px; overflow-y: auto">
+      <div class="menu-label">Tasks</div>
+      <a class="menu-item" href="task.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>Read chapter 6: CPU <b>sched</b>uling<span class="faint text-sm" style="margin-left: auto">Operating Systems</span></a>
+      <a class="menu-item" href="task.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Solve problem set 4 (<b>sched</b>uling)<span class="faint text-sm" style="margin-left: auto">Operating Systems</span></a>
+      <div class="menu-label">Blocks</div>
+      <a class="menu-item" href="block.html"><span class="dot-sq" style="--c: var(--purple)"></span>Operating Systems<span class="faint text-sm" style="margin-left: auto">Mon · Wed · Fri 09:00</span></a>
+      <div class="menu-label">Actions</div>
+      <a class="menu-item" href="block-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New block<span class="kbd">C</span></a>
+      <a class="menu-item" href="timetable-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>New timetable</a>
+      <a class="menu-item" href="insights.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Go to Insights<span class="kbd">G</span></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

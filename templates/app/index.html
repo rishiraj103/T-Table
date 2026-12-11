@@ -1,0 +1,252 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home · Timetable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+</head>
+<body class="app-body">
+<div class="app">
+
+  <!-- ============ Sidebar (shared across all app screens) ============ -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <details class="dropdown">
+        <summary class="ws-btn">
+          <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h9M5 17h5"/></svg></span>
+          Timetable
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="menu menu-left">
+          <div class="menu-label">alex@example.com</div>
+          <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="../auth/login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
+        </div>
+      </details>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#search" data-tip="Search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    </div>
+
+    <a class="compose" href="block-form.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      New block
+      <span class="kbd">C</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-item is-active" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="label-long">Home</span></a>
+      <a class="nav-item" href="timetables.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span class="label-long">Timetables</span><span class="count">3</span></a>
+      <a class="nav-item" href="insights.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span class="label-long">Insights</span></a>
+    </nav>
+
+    <div class="nav-section">
+      <div class="nav-section-title">
+        Your timetables
+        <a href="timetable-form.html" aria-label="New timetable"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+      </div>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--purple)"></span>Semester 5</a>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--green)"></span>Gym split</a>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--orange)"></span>Side project</a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="streak-chip">
+        <svg class="icon flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-7 0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C6.5 9 5 11.5 5 15c0 4.2 3 7 7 7z"/></svg>
+        <div class="grow">
+          <div class="strong text-sm">12-day streak</div>
+          <div class="faint text-xs">Best: 21 days</div>
+        </div>
+      </div>
+      <details class="dropdown">
+        <summary class="user-btn">
+          <span class="avatar">AR</span>
+          <span class="name">Alex Rivera</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="menu menu-left menu-up">
+          <a class="menu-item" href="profile.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
+          <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="../auth/login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs"><span class="current">Home</span></div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-icon btn-sm" href="#" data-tip="Notifications"><svg class="icon" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></a>
+        <a class="btn btn-primary btn-sm" href="block-form.html"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New block</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">Wednesday, December 2</div>
+            <h1 class="h1 mt-4">Good morning, Alex</h1>
+            <p>You have 4 blocks and 3 tasks due today.</p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+          <a class="stat" href="insights.html">
+            <span class="stat-label"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Completed this month</span>
+            <span class="stat-value">42<small>/ 58</small></span>
+            <div class="progress"><span style="--v: 72%"></span></div>
+          </a>
+          <a class="stat" href="insights.html">
+            <span class="stat-label"><svg class="icon icon-sm" viewBox="0 0 24 24" style="color: var(--orange)"><path d="M12 22c4 0 7-2.8 7-7 0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C6.5 9 5 11.5 5 15c0 4.2 3 7 7 7z"/></svg>Current streak</span>
+            <span class="stat-value">12<small>days</small></span>
+            <span class="stat-delta">Best 21 days</span>
+          </a>
+          <a class="stat" href="insights.html">
+            <span class="stat-label"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Scheduled this week</span>
+            <span class="stat-value">18.5<small>hrs</small></span>
+            <span class="stat-delta up">+2.5h vs last week</span>
+          </a>
+          <a class="stat" href="insights.html">
+            <span class="stat-label"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Completion rate</span>
+            <span class="stat-value">86<small>%</small></span>
+            <span class="stat-delta up">+4% vs November</span>
+          </a>
+        </div>
+
+        <!-- Today -->
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">Today <span class="count">4</span></h2>
+            <a class="btn btn-ghost btn-sm" href="timetable.html">Open week<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="list agenda">
+            <a class="agenda-item is-past" href="block.html" style="--c: var(--green)">
+              <time><b>07:00</b>08:00</time>
+              <span class="agenda-bar"></span>
+              <div class="grow">
+                <div class="strong truncate">Push day — chest &amp; shoulders</div>
+                <div class="faint text-sm">Gym split · Campus gym</div>
+              </div>
+              <span class="badge badge-green"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Done</span>
+            </a>
+            <a class="agenda-item is-now" href="block.html" style="--c: var(--purple)">
+              <time><b>09:00</b>10:30</time>
+              <span class="agenda-bar"></span>
+              <div class="grow">
+                <div class="strong truncate">Operating Systems</div>
+                <div class="faint text-sm">Semester 5 · Room 204 · 2 of 3 tasks done</div>
+              </div>
+              <span class="badge badge-accent">Now</span>
+            </a>
+            <a class="agenda-item" href="block.html" style="--c: var(--purple)">
+              <time><b>13:00</b>14:30</time>
+              <span class="agenda-bar"></span>
+              <div class="grow">
+                <div class="strong truncate">Computer Networks Lab</div>
+                <div class="faint text-sm">Semester 5 · Lab 3 · 1 attachment</div>
+              </div>
+              <span class="faint text-sm">in 4h</span>
+            </a>
+            <a class="agenda-item" href="block.html" style="--c: var(--orange)">
+              <time><b>20:00</b>22:00</time>
+              <span class="agenda-bar"></span>
+              <div class="grow">
+                <div class="strong truncate">Ship onboarding flow</div>
+                <div class="faint text-sm">Side project · Deep work</div>
+              </div>
+              <span class="faint text-sm">in 11h</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Due soon -->
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">Due soon <span class="count">5</span></h2>
+          </div>
+          <div class="list">
+            <div class="list-row">
+              <input class="check-circle" type="checkbox" aria-label="Mark done" />
+              <span class="priority-urgent">!</span>
+              <a class="title" href="task.html">Submit Lab 3 report — TCP congestion control</a>
+              <div class="meta">
+                <span class="row hide-xs"><span class="dot-sq" style="--c: var(--purple)"></span>Networks Lab</span>
+                <span class="badge badge-red">Today</span>
+              </div>
+            </div>
+            <div class="list-row">
+              <input class="check-circle" type="checkbox" aria-label="Mark done" />
+              <span class="priority p-high"><i></i><i></i><i></i></span>
+              <a class="title" href="task.html">Read chapter 6: CPU scheduling</a>
+              <div class="meta">
+                <span class="row hide-xs"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6L15 6.6"/></svg>2</span>
+                <span class="row hide-xs"><span class="dot-sq" style="--c: var(--purple)"></span>Operating Systems</span>
+                <span class="badge badge-orange">Tomorrow</span>
+              </div>
+            </div>
+            <div class="list-row">
+              <input class="check-circle is-progress" type="checkbox" aria-label="Mark done" />
+              <span class="priority p-med"><i></i><i></i><i></i></span>
+              <a class="title" href="task.html">Write empty states for the dashboard</a>
+              <div class="meta">
+                <span class="row hide-xs"><span class="dot-sq" style="--c: var(--orange)"></span>Side project</span>
+                <span class="badge">Dec 4</span>
+              </div>
+            </div>
+            <div class="list-row">
+              <input class="check-circle" type="checkbox" aria-label="Mark done" />
+              <span class="priority p-low"><i></i><i></i><i></i></span>
+              <a class="title" href="task.html">Log PRs for deadlift and squat</a>
+              <div class="meta">
+                <span class="row hide-xs"><span class="dot-sq" style="--c: var(--green)"></span>Gym split</span>
+                <span class="badge">Dec 5</span>
+              </div>
+            </div>
+            <div class="list-row is-done">
+              <input class="check-circle" type="checkbox" checked aria-label="Mark not done" />
+              <span class="priority p-med"><i></i><i></i><i></i></span>
+              <a class="title" href="task.html">Print lecture slides for week 12</a>
+              <div class="meta">
+                <span class="row hide-xs"><span class="dot-sq" style="--c: var(--purple)"></span>Operating Systems</span>
+                <span class="badge badge-green">Done</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<!-- Search / command palette (opened from the sidebar search button) -->
+<div class="modal" id="search" role="dialog" aria-modal="true" aria-label="Search">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <div class="modal-dialog modal-lg" style="overflow: hidden">
+    <div class="row" style="padding: 4px 14px; border-bottom: 1px solid var(--border)">
+      <svg class="icon" viewBox="0 0 24 24" style="color: var(--text-4)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="input-bare text-lg" style="height: 48px" type="search" placeholder="Search timetables, blocks, tasks…" value="sched" autofocus />
+      <span class="kbd">Esc</span>
+    </div>
+    <div style="padding: 6px; max-height: 360px; overflow-y: auto">
+      <div class="menu-label">Tasks</div>
+      <a class="menu-item" href="task.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>Read chapter 6: CPU <b>sched</b>uling<span class="faint text-sm" style="margin-left: auto">Operating Systems</span></a>
+      <a class="menu-item" href="task.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Solve problem set 4 (<b>sched</b>uling)<span class="faint text-sm" style="margin-left: auto">Operating Systems</span></a>
+      <div class="menu-label">Blocks</div>
+      <a class="menu-item" href="block.html"><span class="dot-sq" style="--c: var(--purple)"></span>Operating Systems<span class="faint text-sm" style="margin-left: auto">Mon · Wed · Fri 09:00</span></a>
+      <div class="menu-label">Actions</div>
+      <a class="menu-item" href="block-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New block<span class="kbd">C</span></a>
+      <a class="menu-item" href="timetable-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>New timetable</a>
+      <a class="menu-item" href="insights.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Go to Insights<span class="kbd">G</span></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

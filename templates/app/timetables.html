@@ -1,0 +1,295 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Timetables · Timetable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+</head>
+<body class="app-body">
+<div class="app">
+
+  <!-- ============ Sidebar (shared across all app screens) ============ -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <details class="dropdown">
+        <summary class="ws-btn">
+          <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h9M5 17h5"/></svg></span>
+          Timetable
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="menu menu-left">
+          <div class="menu-label">alex@example.com</div>
+          <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="../auth/login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
+        </div>
+      </details>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#search" data-tip="Search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    </div>
+
+    <a class="compose" href="block-form.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      New block
+      <span class="kbd">C</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-item" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="label-long">Home</span></a>
+      <a class="nav-item is-active" href="timetables.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span class="label-long">Timetables</span><span class="count">3</span></a>
+      <a class="nav-item" href="insights.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span class="label-long">Insights</span></a>
+    </nav>
+
+    <div class="nav-section">
+      <div class="nav-section-title">
+        Your timetables
+        <a href="timetable-form.html" aria-label="New timetable"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+      </div>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--purple)"></span>Semester 5</a>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--green)"></span>Gym split</a>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--orange)"></span>Side project</a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="streak-chip">
+        <svg class="icon flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-7 0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C6.5 9 5 11.5 5 15c0 4.2 3 7 7 7z"/></svg>
+        <div class="grow">
+          <div class="strong text-sm">12-day streak</div>
+          <div class="faint text-xs">Best: 21 days</div>
+        </div>
+      </div>
+      <details class="dropdown">
+        <summary class="user-btn">
+          <span class="avatar">AR</span>
+          <span class="name">Alex Rivera</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="menu menu-left menu-up">
+          <a class="menu-item" href="profile.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
+          <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="../auth/login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs"><span class="current">Timetables</span></div>
+      <div class="topbar-actions">
+        <a class="btn btn-primary btn-sm" href="timetable-form.html"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New timetable</a>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="segmented" role="tablist">
+        <a class="is-active" href="timetables.html">Active <span class="faint">3</span></a>
+        <a href="#archived">Archived <span class="faint">1</span></a>
+      </div>
+      <div class="row">
+        <div class="input-wrap hide-sm" style="width: 220px">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="input" style="height: 28px; font-size: 13px" type="search" placeholder="Search timetables" />
+        </div>
+        <details class="dropdown">
+          <summary class="btn btn-secondary btn-sm"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Sort</summary>
+          <div class="menu">
+            <div class="menu-label">Sort by</div>
+            <a class="menu-item" href="#"><svg class="icon" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Last updated</a>
+            <a class="menu-item" href="#"><span style="width:16px"></span>Name</a>
+            <a class="menu-item" href="#"><span style="width:16px"></span>Date created</a>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="h1">Timetables</h1>
+            <p>Each timetable holds blocks. Each block holds tasks and files.</p>
+          </div>
+        </div>
+
+        <div class="tt-grid">
+          <!-- Timetable card -->
+          <div class="tt-card">
+            <div class="row between">
+              <span class="tt-icon" style="--c: var(--purple)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg></span>
+              <details class="dropdown">
+                <summary class="btn btn-ghost btn-icon btn-sm" aria-label="Timetable actions"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></summary>
+                <div class="menu">
+                  <a class="menu-item" href="timetable-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Edit</a>
+                  <a class="menu-item" href="#"><svg class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Duplicate</a>
+                  <a class="menu-item" href="#"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg>Archive</a>
+                  <div class="menu-sep"></div>
+                  <a class="menu-item is-danger" href="#delete-timetable"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg>Delete</a>
+                </div>
+              </details>
+            </div>
+            <a href="timetable.html" class="stack gap-4">
+              <span class="h4">Semester 5</span>
+              <span class="muted text-sm">University classes, labs and study sessions for Aug – Dec.</span>
+            </a>
+            <div class="progress"><span style="--v: 68%; --c: var(--purple)"></span></div>
+            <div class="tt-foot">
+              <span class="row gap-12">
+                <span class="row gap-4"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>14 blocks</span>
+                <span class="row gap-4"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>27 / 40</span>
+              </span>
+              <span>Updated 2h ago</span>
+            </div>
+          </div>
+
+          <div class="tt-card">
+            <div class="row between">
+              <span class="tt-icon" style="--c: var(--green)"><svg class="icon" viewBox="0 0 24 24"><path d="M6 5v14M18 5v14M3 8v8M21 8v8M6 12h12"/></svg></span>
+              <details class="dropdown">
+                <summary class="btn btn-ghost btn-icon btn-sm" aria-label="Timetable actions"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></summary>
+                <div class="menu">
+                  <a class="menu-item" href="timetable-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Edit</a>
+                  <a class="menu-item" href="#"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg>Archive</a>
+                  <div class="menu-sep"></div>
+                  <a class="menu-item is-danger" href="#delete-timetable"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg>Delete</a>
+                </div>
+              </details>
+            </div>
+            <a href="timetable.html" class="stack gap-4">
+              <span class="h4">Gym split</span>
+              <span class="muted text-sm">Push / pull / legs, five mornings a week.</span>
+            </a>
+            <div class="progress"><span style="--v: 90%; --c: var(--green)"></span></div>
+            <div class="tt-foot">
+              <span class="row gap-12">
+                <span class="row gap-4"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>5 blocks</span>
+                <span class="row gap-4"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>9 / 10</span>
+              </span>
+              <span>Updated yesterday</span>
+            </div>
+          </div>
+
+          <div class="tt-card">
+            <div class="row between">
+              <span class="tt-icon" style="--c: var(--orange)"><svg class="icon" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg></span>
+              <details class="dropdown">
+                <summary class="btn btn-ghost btn-icon btn-sm" aria-label="Timetable actions"><svg class="icon" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></summary>
+                <div class="menu">
+                  <a class="menu-item" href="timetable-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Edit</a>
+                  <a class="menu-item" href="#"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg>Archive</a>
+                  <div class="menu-sep"></div>
+                  <a class="menu-item is-danger" href="#delete-timetable"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg>Delete</a>
+                </div>
+              </details>
+            </div>
+            <a href="timetable.html" class="stack gap-4">
+              <span class="h4">Side project</span>
+              <span class="muted text-sm">Evening deep-work sessions to ship v1.</span>
+            </a>
+            <div class="progress"><span style="--v: 35%; --c: var(--orange)"></span></div>
+            <div class="tt-foot">
+              <span class="row gap-12">
+                <span class="row gap-4"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>4 blocks</span>
+                <span class="row gap-4"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>6 / 17</span>
+              </span>
+              <span>Updated 3d ago</span>
+            </div>
+          </div>
+
+          <a class="tt-card tt-card-new" href="timetable-form.html">
+            <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <span class="strong">New timetable</span>
+          </a>
+        </div>
+
+        <!-- Archived -->
+        <section class="section" id="archived">
+          <details>
+            <summary class="section-title" style="cursor: pointer; list-style: none">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+              Archived <span class="count">1</span>
+            </summary>
+            <div class="list mt-16">
+              <div class="list-row">
+                <span class="dot-sq" style="--c: var(--blue)"></span>
+                <span class="title" style="color: var(--text-3)">Semester 4</span>
+                <div class="meta">
+                  <span class="hide-xs">Archived Jul 12</span>
+                  <a class="btn btn-secondary btn-sm" href="#">Restore</a>
+                  <a class="btn btn-ghost btn-icon btn-sm" href="#delete-timetable" aria-label="Delete"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Empty state reference (shown when the user has no timetables) -->
+        <section class="section">
+          <div class="eyebrow" style="margin-bottom: 12px">Empty state</div>
+          <div class="card empty">
+            <div class="empty-art"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
+            <h3 class="h3">No timetables yet</h3>
+            <p>Create your first timetable to start adding weekly blocks, tasks and files.</p>
+            <a class="btn btn-primary" href="timetable-form.html"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Create timetable</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Delete timetable confirmation -->
+<div class="modal" id="delete-timetable" role="dialog" aria-modal="true" aria-labelledby="del-tt-title">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 class="h3" id="del-tt-title">Delete timetable?</h2>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+    </div>
+    <div class="modal-body stack-lg">
+      <p class="muted">“Semester 5” and everything inside it will be permanently deleted:</p>
+      <div class="panel" style="padding: 10px 12px">
+        <div class="row between text-sm"><span class="muted">Blocks</span><span>14</span></div>
+        <div class="row between text-sm mt-4"><span class="muted">Tasks</span><span>40</span></div>
+        <div class="row between text-sm mt-4"><span class="muted">Attachments</span><span>23 files · 48 MB</span></div>
+      </div>
+      <div class="field">
+        <label class="label" for="confirm-tt">Type <span class="mono">Semester 5</span> to confirm</label>
+        <input class="input" id="confirm-tt" type="text" placeholder="Semester 5" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a class="btn btn-secondary" href="#">Cancel</a>
+      <a class="btn btn-danger-solid" href="timetables.html">Delete timetable</a>
+    </div>
+  </div>
+</div>
+<!-- Search / command palette (opened from the sidebar search button) -->
+<div class="modal" id="search" role="dialog" aria-modal="true" aria-label="Search">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <div class="modal-dialog modal-lg" style="overflow: hidden">
+    <div class="row" style="padding: 4px 14px; border-bottom: 1px solid var(--border)">
+      <svg class="icon" viewBox="0 0 24 24" style="color: var(--text-4)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="input-bare text-lg" style="height: 48px" type="search" placeholder="Search timetables, blocks, tasks…" value="sched" autofocus />
+      <span class="kbd">Esc</span>
+    </div>
+    <div style="padding: 6px; max-height: 360px; overflow-y: auto">
+      <div class="menu-label">Tasks</div>
+      <a class="menu-item" href="task.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>Read chapter 6: CPU <b>sched</b>uling<span class="faint text-sm" style="margin-left: auto">Operating Systems</span></a>
+      <a class="menu-item" href="task.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Solve problem set 4 (<b>sched</b>uling)<span class="faint text-sm" style="margin-left: auto">Operating Systems</span></a>
+      <div class="menu-label">Blocks</div>
+      <a class="menu-item" href="block.html"><span class="dot-sq" style="--c: var(--purple)"></span>Operating Systems<span class="faint text-sm" style="margin-left: auto">Mon · Wed · Fri 09:00</span></a>
+      <div class="menu-label">Actions</div>
+      <a class="menu-item" href="block-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New block<span class="kbd">C</span></a>
+      <a class="menu-item" href="timetable-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>New timetable</a>
+      <a class="menu-item" href="insights.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Go to Insights<span class="kbd">G</span></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

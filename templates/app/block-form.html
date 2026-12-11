@@ -1,0 +1,245 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New block · Timetable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+</head>
+<body class="app-body">
+<div class="app">
+
+  <!-- ============ Sidebar (shared across all app screens) ============ -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <details class="dropdown">
+        <summary class="ws-btn">
+          <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h9M5 17h5"/></svg></span>
+          Timetable
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="menu menu-left">
+          <div class="menu-label">alex@example.com</div>
+          <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="../auth/login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
+        </div>
+      </details>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#search" data-tip="Search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    </div>
+
+    <a class="compose" href="block-form.html">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      New block
+      <span class="kbd">C</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-item" href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="label-long">Home</span></a>
+      <a class="nav-item" href="timetables.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span class="label-long">Timetables</span><span class="count">3</span></a>
+      <a class="nav-item" href="insights.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span class="label-long">Insights</span></a>
+    </nav>
+
+    <div class="nav-section">
+      <div class="nav-section-title">
+        Your timetables
+        <a href="timetable-form.html" aria-label="New timetable"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a>
+      </div>
+      <a class="nav-item is-active" href="timetable.html"><span class="dot-sq" style="--c: var(--purple)"></span>Semester 5</a>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--green)"></span>Gym split</a>
+      <a class="nav-item" href="timetable.html"><span class="dot-sq" style="--c: var(--orange)"></span>Side project</a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="streak-chip">
+        <svg class="icon flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-7 0-4-3-6.5-4-10-2 2-3 4-3 6-1.5-1-2.5-2.5-2.5-4C6.5 9 5 11.5 5 15c0 4.2 3 7 7 7z"/></svg>
+        <div class="grow">
+          <div class="strong text-sm">12-day streak</div>
+          <div class="faint text-xs">Best: 21 days</div>
+        </div>
+      </div>
+      <details class="dropdown">
+        <summary class="user-btn">
+          <span class="avatar">AR</span>
+          <span class="name">Alex Rivera</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="menu menu-left menu-up">
+          <a class="menu-item" href="profile.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
+          <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+          <div class="menu-sep"></div>
+          <a class="menu-item" href="../auth/login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs">
+        <a href="timetables.html" class="hide-sm">Timetables</a>
+        <span class="sep hide-sm">/</span>
+        <a href="timetable.html"><span class="dot-sq" style="--c: var(--purple)"></span>Semester 5</a>
+        <span class="sep">/</span>
+        <span class="current">New block</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="timetable.html">Cancel</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page" style="max-width: 760px">
+        <!-- Same screen is used for "Edit block": fields are pre-filled, the header says
+             "Edit block" and the primary action reads "Save changes". -->
+        <form class="editor" action="block.html" method="get">
+          <div class="editor-head">
+            <label class="prop-pill" style="height: 24px">
+              <span class="dot-sq" style="--c: var(--purple)"></span>
+              <select name="timetable" aria-label="Timetable">
+                <option selected>Semester 5</option>
+                <option>Gym split</option>
+                <option>Side project</option>
+              </select>
+            </label>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+            <span class="strong">New block</span>
+          </div>
+
+          <div class="editor-body">
+            <input class="input-bare editor-title" type="text" name="title" placeholder="Block title, e.g. Operating Systems" value="Operating Systems" autofocus />
+            <textarea class="input-bare editor-desc" name="description" placeholder="Add a description, links, notes…">CS-501 with Prof. Mehta. Covers processes, threads, CPU scheduling, memory management and file systems.</textarea>
+          </div>
+
+          <div class="editor-props">
+            <label class="prop-pill"><span class="dot" style="--c: var(--purple)"></span>
+              <select name="category" aria-label="Category"><option selected>Lecture</option><option>Lab</option><option>Study</option><option>Workout</option><option>Other</option></select></label>
+            <label class="prop-pill"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <input type="time" name="start" value="09:00" aria-label="Start time" /> –
+              <input type="time" name="end" value="10:30" aria-label="End time" /></label>
+            <label class="prop-pill"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+              <select name="repeat" aria-label="Repeats"><option>Does not repeat</option><option selected>Every week</option><option>Every 2 weeks</option></select></label>
+            <label class="prop-pill"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>
+              <select name="reminder" aria-label="Reminder"><option>No reminder</option><option>5 min before</option><option selected>10 min before</option><option>30 min before</option><option>1 hour before</option></select></label>
+          </div>
+
+          <div class="editor-section stack-lg">
+            <div class="field">
+              <span class="label">Days</span>
+              <div class="chips">
+                <label class="chip-toggle"><input type="checkbox" name="days" value="mon" checked /><span>Mon</span></label>
+                <label class="chip-toggle"><input type="checkbox" name="days" value="tue" /><span>Tue</span></label>
+                <label class="chip-toggle"><input type="checkbox" name="days" value="wed" checked /><span>Wed</span></label>
+                <label class="chip-toggle"><input type="checkbox" name="days" value="thu" /><span>Thu</span></label>
+                <label class="chip-toggle"><input type="checkbox" name="days" value="fri" checked /><span>Fri</span></label>
+                <label class="chip-toggle"><input type="checkbox" name="days" value="sat" /><span>Sat</span></label>
+                <label class="chip-toggle"><input type="checkbox" name="days" value="sun" /><span>Sun</span></label>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="b-loc">Location</label>
+                <div class="input-wrap">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                  <input class="input" id="b-loc" name="location" type="text" value="Room 204" placeholder="Room, address or link" />
+                </div>
+              </div>
+              <div class="field">
+                <span class="label">Colour</span>
+                <div class="swatches" style="height: 36px; align-items: center">
+                  <label class="swatch"><input type="radio" name="color" value="purple" checked /><span style="--c: var(--purple)"></span></label>
+                  <label class="swatch"><input type="radio" name="color" value="blue" /><span style="--c: var(--blue)"></span></label>
+                  <label class="swatch"><input type="radio" name="color" value="green" /><span style="--c: var(--green)"></span></label>
+                  <label class="swatch"><input type="radio" name="color" value="yellow" /><span style="--c: var(--yellow)"></span></label>
+                  <label class="swatch"><input type="radio" name="color" value="orange" /><span style="--c: var(--orange)"></span></label>
+                  <label class="swatch"><input type="radio" name="color" value="pink" /><span style="--c: var(--pink)"></span></label>
+                </div>
+              </div>
+            </div>
+            <div class="alert alert-error" style="padding: 8px 12px">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              <span class="text-sm">Overlaps with <b>Database Systems</b> on Mon 09:00 – 10:00. You can still save.</span>
+            </div>
+          </div>
+
+          <!-- Attachments -->
+          <div class="editor-section stack">
+            <div class="row between">
+              <span class="label">Attachments</span>
+              <span class="hint">Images, PDF, docs · up to 25 MB each</span>
+            </div>
+            <label class="dropzone">
+              <input type="file" name="files" multiple accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.zip" />
+              <span class="dz-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span>
+              <span class="strong">Drop files to upload</span>
+              <span class="text-sm">or <span class="link">browse your computer</span></span>
+            </label>
+
+            <!-- Upload states: uploading / done / failed -->
+            <div class="upload">
+              <span class="attachment-thumb img" style="--thumb: url('{% static 'assets/whiteboard.svg' %}'); width: 40px; height: 32px; border-radius: 4px"></span>
+              <div class="grow">
+                <div class="row between text-sm"><b class="strong">whiteboard-ch3.jpg</b><span class="faint">64%</span></div>
+                <div class="progress"><span style="--v: 64%"></span></div>
+              </div>
+              <a class="btn btn-ghost btn-icon btn-sm" href="#" aria-label="Cancel upload"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+            </div>
+            <div class="upload">
+              <span class="attachment-thumb" style="width: 40px; height: 32px; border-radius: 4px; min-height: 0"><span class="file-ext" style="--c: #c94545">PDF</span></span>
+              <div class="grow">
+                <div class="text-sm strong">OS-syllabus-2026.pdf</div>
+                <div class="text-xs faint row gap-4"><svg class="icon icon-sm" viewBox="0 0 24 24" style="color: var(--green)"><path d="m5 12 5 5L20 7"/></svg>240 KB · Uploaded</div>
+              </div>
+              <a class="btn btn-ghost btn-icon btn-sm" href="#" aria-label="Remove"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></svg></a>
+            </div>
+            <div class="upload" style="border-color: rgba(235, 87, 87, 0.35)">
+              <span class="attachment-thumb" style="width: 40px; height: 32px; border-radius: 4px; min-height: 0"><span class="file-ext" style="--c: #5a5e66">MOV</span></span>
+              <div class="grow">
+                <div class="text-sm strong">lecture-recording.mov</div>
+                <div class="text-xs" style="color: var(--red)">File is larger than 25 MB (412 MB)</div>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="#">Retry</a>
+              <a class="btn btn-ghost btn-icon btn-sm" href="#" aria-label="Remove"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+            </div>
+          </div>
+
+          <div class="editor-foot">
+            <label class="row text-sm muted"><span class="switch"><input type="checkbox" /></span>Create another</label>
+            <div class="row">
+              <a class="btn btn-secondary" href="timetable.html">Cancel</a>
+              <button class="btn btn-primary" type="submit">Create block</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<!-- Search / command palette (opened from the sidebar search button) -->
+<div class="modal" id="search" role="dialog" aria-modal="true" aria-label="Search">
+  <a class="modal-backdrop" href="#" aria-label="Close"></a>
+  <div class="modal-dialog modal-lg" style="overflow: hidden">
+    <div class="row" style="padding: 4px 14px; border-bottom: 1px solid var(--border)">
+      <svg class="icon" viewBox="0 0 24 24" style="color: var(--text-4)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="input-bare text-lg" style="height: 48px" type="search" placeholder="Search timetables, blocks, tasks…" value="sched" autofocus />
+      <span class="kbd">Esc</span>
+    </div>
+    <div style="padding: 6px; max-height: 360px; overflow-y: auto">
+      <div class="menu-label">Tasks</div>
+      <a class="menu-item" href="task.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>Read chapter 6: CPU <b>sched</b>uling<span class="faint text-sm" style="margin-left: auto">Operating Systems</span></a>
+      <a class="menu-item" href="task.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Solve problem set 4 (<b>sched</b>uling)<span class="faint text-sm" style="margin-left: auto">Operating Systems</span></a>
+      <div class="menu-label">Blocks</div>
+      <a class="menu-item" href="block.html"><span class="dot-sq" style="--c: var(--purple)"></span>Operating Systems<span class="faint text-sm" style="margin-left: auto">Mon · Wed · Fri 09:00</span></a>
+      <div class="menu-label">Actions</div>
+      <a class="menu-item" href="block-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New block<span class="kbd">C</span></a>
+      <a class="menu-item" href="timetable-form.html"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>New timetable</a>
+      <a class="menu-item" href="insights.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Go to Insights<span class="kbd">G</span></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

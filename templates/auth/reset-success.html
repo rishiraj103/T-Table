@@ -1,0 +1,37 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Password updated · Timetable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}" />
+</head>
+<body class="auth">
+  <header class="auth-top">
+    <a class="back-link" href="login.html"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to log in</a>
+    <a class="logo" href="../index.html" aria-label="Timetable home"><span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h9M5 17h5"/></svg></span></a>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card boxed">
+      <div class="auth-head">
+        <div class="auth-glyph success"><svg class="icon" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></div>
+        <h1>Password updated</h1>
+        <p>Your password has been changed. Use your new password to log in.</p>
+      </div>
+      <a class="btn btn-primary btn-lg btn-block" href="login.html">Continue to log in</a>
+    </div>
+  </main>
+
+  <footer class="auth-foot">
+    <span>© 2026 Timetable</span>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Help</a>
+  </footer>
+</body>
+</html>
