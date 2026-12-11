@@ -150,6 +150,11 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+    # Rates for views that set `throttle_scope`. Counts are kept in Django's
+    # cache (in memory by default, so they reset when the server restarts).
+    "DEFAULT_THROTTLE_RATES": {
+        "login": "10/minute",
+    },
 }
 
 

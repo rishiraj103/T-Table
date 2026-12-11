@@ -32,17 +32,11 @@
 
       <div class="divider-text">or continue with email</div>
 
-      <!--
-        ERROR STATE (example) — render this above the form when login fails:
-        <div class="alert alert-error" role="alert">
+      <form class="auth-form" id="login-form" method="post">
+        <div class="alert alert-error" role="alert" data-form-alert hidden>
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-          <span>Incorrect email or password. Try again or <a class="link" href="forgot-password.html">reset your password</a>.</span>
+          <span><span data-form-alert-text></span> <span data-reset-hint hidden>Try again or <a class="link" href="forgot-password.html">reset your password</a>.</span></span>
         </div>
-        Field-level error: add .is-invalid to the input and a
-        <span class="field-error">…</span> under it.
-      -->
-
-      <form class="auth-form" action="../app/index.html" method="get">
         <div class="field">
           <label class="label" for="email">Email</label>
           <div class="input-wrap">
@@ -61,7 +55,7 @@
             <button class="btn btn-ghost btn-icon btn-sm input-suffix" type="button" aria-label="Show password"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
         </div>
-        <label class="check-row"><input class="checkbox" type="checkbox" checked /> Keep me signed in for 30 days</label>
+        <label class="check-row"><input class="checkbox" type="checkbox" name="remember" checked /> Keep me signed in for 30 days</label>
         <button class="btn btn-primary btn-block" type="submit">Log in</button>
         <a class="btn btn-ghost btn-block" href="check-email.html">Email me a magic link instead</a>
       </form>
@@ -76,5 +70,6 @@
     <a href="#">Terms</a>
     <a href="#">Help</a>
   </footer>
+  <script type="module" src="{% static 'js/login.js' %}"></script>
 </body>
 </html>

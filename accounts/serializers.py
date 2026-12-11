@@ -55,3 +55,15 @@ class SignupSerializer(serializers.Serializer):
     def create(self, validated_data):
         # create_user hashes the password before saving.
         return User.objects.create_user(**validated_data)
+
+
+class LoginSerializer(serializers.Serializer):
+    """Only checks the input's shape; LoginView checks the credentials."""
+
+    email = serializers.EmailField(max_length=254)
+    password = serializers.CharField(max_length=128, trim_whitespace=False)
+    # The "Keep me signed in for 30 days" checkbox.
+    remember = serializers.BooleanField(default=False)
+
+    def validate_email(self, value):
+        return value.strip().lower()
