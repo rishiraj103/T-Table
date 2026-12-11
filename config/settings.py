@@ -54,6 +54,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "accounts.middleware.SessionActivityMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -153,7 +154,34 @@ REST_FRAMEWORK = {
     # Rates for views that set `throttle_scope`. Counts are kept in Django's
     # cache (in memory by default, so they reset when the server restarts).
     "DEFAULT_THROTTLE_RATES": {
-        "login": "10/minute",
+        "login": "10/minute",  # password and 2FA-code attempts
+        "email": "10/hour",  # anything that sends an email (codes, links)
+        "code": "20/minute",  # typing in a code from an email
+    },
+}
+
+
+# --- Site and sign-in providers ---------------------------------------------
+
+# The public address of the site, used to build links in emails and the
+# addresses Google/GitHub send people back to. Taken from settings rather than
+# the request's Host header, which a client can set to anything.
+SITE_URL = os.environ.get("SITE_URL", "http://localhost:4173").rstrip("/")
+
+# How long a password-reset link works (Django's setting, in seconds).
+PASSWORD_RESET_TIMEOUT = 30 * 60
+
+# OAuth apps you create at https://github.com/settings/developers and
+# https://console.cloud.google.com/apis/credentials. A provider with no
+# client id shows a "not set up" message instead of starting sign-in.
+OAUTH_PROVIDERS = {
+    "github": {
+        "client_id": os.environ.get("GITHUB_CLIENT_ID", ""),
+        "client_secret": os.environ.get("GITHUB_CLIENT_SECRET", ""),
+    },
+    "google": {
+        "client_id": os.environ.get("GOOGLE_CLIENT_ID", ""),
+        "client_secret": os.environ.get("GOOGLE_CLIENT_SECRET", ""),
     },
 }
 
@@ -161,8 +189,17 @@ REST_FRAMEWORK = {
 # --- Email ------------------------------------------------------------------
 # In development, emails are printed to the terminal instead of being sent.
 
-EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
-DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "T-Table <no-reply@localhost>")
+if os.getenv("EMAIL_HOST"):
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_HOST = os.getenv("EMAIL_HOST")
+    EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+    EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+    EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
+    EMAIL_USE_TLS = True
+    DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER)
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+    DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "T-Table <no-reply@localhost>")
 
 
 # --- Internationalization ---------------------------------------------------

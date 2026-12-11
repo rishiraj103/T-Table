@@ -3,3 +3,6 @@ djangorestframework>=3.16
 argon2-cffi>=25.1
 psycopg[binary]>=3.2
 python-dotenv>=1.0
+requests>=2.32
+pyotp>=2.9
+segno>=1.6

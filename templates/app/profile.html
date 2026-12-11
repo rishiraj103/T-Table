@@ -24,7 +24,7 @@
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="menu menu-left">
-          <div class="menu-label">alex@example.com</div>
+          <div class="menu-label">{{ user.email }}</div>
           <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
           <div class="menu-sep"></div>
           <a class="menu-item" href="../auth/login.html" data-logout><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
@@ -65,8 +65,8 @@
       </div>
       <details class="dropdown">
         <summary class="user-btn">
-          <span class="avatar">AR</span>
-          <span class="name">Alex Rivera</span>
+          <span class="avatar">{{ user.initials }}</span>
+          <span class="name">{{ user.name }}</span>
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="menu menu-left menu-up">
@@ -94,10 +94,10 @@
         <!-- Header -->
         <div class="profile-cover"></div>
         <div class="profile-head">
-          <span class="avatar avatar-xl">AR</span>
+          <span class="avatar avatar-xl">{{ user.initials }}</span>
           <div class="grow" style="padding-bottom: 6px">
-            <h1 class="h2">Alex Rivera</h1>
-            <div class="muted">@alexr</div>
+            <h1 class="h2">{{ user.name }}</h1>
+            <div class="muted">{{ user.email }}</div>
           </div>
         </div>
         <div class="stack profile-bio">
@@ -215,7 +215,7 @@
     </div>
     <div class="modal-body stack-lg">
       <div class="avatar-edit">
-        <span class="avatar avatar-lg">AR</span>
+        <span class="avatar avatar-lg">{{ user.initials }}</span>
         <div class="stack gap-4">
           <div class="row">
             <label class="btn btn-secondary btn-sm file-btn">
@@ -230,7 +230,7 @@
       <div class="form-grid">
         <div class="field">
           <label class="label" for="p-name">Full name</label>
-          <input class="input" id="p-name" name="name" value="Alex Rivera" />
+          <input class="input" id="p-name" name="name" value="{{ user.name }}" />
         </div>
         <div class="field">
           <label class="label" for="p-handle">Username</label>

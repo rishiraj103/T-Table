@@ -24,7 +24,7 @@
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="menu menu-left">
-          <div class="menu-label">alex@example.com</div>
+          <div class="menu-label">{{ user.email }}</div>
           <a class="menu-item" href="settings.html"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
           <div class="menu-sep"></div>
           <a class="menu-item" href="../auth/login.html" data-logout><svg class="icon" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Log out</a>
@@ -65,8 +65,8 @@
       </div>
       <details class="dropdown">
         <summary class="user-btn">
-          <span class="avatar">AR</span>
-          <span class="name">Alex Rivera</span>
+          <span class="avatar">{{ user.initials }}</span>
+          <span class="name">{{ user.name }}</span>
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="menu menu-left menu-up">
@@ -112,11 +112,15 @@
             <section class="settings-section" id="account">
               <h2 class="h3">Account</h2>
               <p class="section-desc">Your basic account details.</p>
-              <div class="card">
+              <form class="card" id="profile-form">
+                <div class="alert alert-error" role="alert" data-form-alert hidden>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+                  <span data-form-alert-text></span>
+                </div>
                 <div class="setting-row">
                   <div>
                     <div class="k">Email</div>
-                    <div class="d">alex@example.com · <span style="color: var(--green)">Verified</span></div>
+                    <div class="d">{{ user.email }} · {% if user.email_verified %}<span style="color: var(--green)">Verified</span>{% else %}<span style="color: var(--yellow)">Not verified</span>{% endif %}</div>
                   </div>
                   <a class="btn btn-secondary btn-sm" href="#change-email">Change</a>
                 </div>
@@ -125,17 +129,10 @@
                     <div class="k">Display name</div>
                     <div class="d">Shown on your profile and activity.</div>
                   </div>
-                  <input class="input" value="Alex Rivera" aria-label="Display name" />
+                  <div class="field"><input class="input" name="name" value="{{ user.name }}" maxlength="150" required aria-label="Display name" /></div>
                 </div>
-                <div class="setting-row">
-                  <div>
-                    <div class="k">Username</div>
-                    <div class="d">timetable.app/@alexr</div>
-                  </div>
-                  <input class="input" value="alexr" aria-label="Username" />
-                </div>
-              </div>
-              <div class="row mt-16" style="justify-content: flex-end"><button class="btn btn-primary btn-sm" type="button">Save</button></div>
+              </form>
+              <div class="row mt-16" style="justify-content: flex-end"><button class="btn btn-primary btn-sm" type="submit" form="profile-form">Save</button></div>
             </section>
 
             <!-- Security -->
@@ -143,76 +140,68 @@
               <h2 class="h3">Security</h2>
               <p class="section-desc">Password, two-factor authentication and active sessions.</p>
 
-              <form class="card" action="#">
-                <div class="card-header"><div class="card-title">Change password</div></div>
+              <form class="card" id="password-form">
+                <div class="card-header"><div class="card-title">{% if has_password %}Change password{% else %}Set a password{% endif %}</div></div>
                 <div class="card-body form-grid">
-                  <div class="field full">
+                  <div class="alert alert-error span-2" role="alert" data-form-alert hidden>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+                  <span data-form-alert-text></span>
+                </div>
+                  {% if has_password %}
+                  <div class="field span-2">
                     <label class="label" for="s-cur">Current password</label>
-                    <input class="input" id="s-cur" type="password" autocomplete="current-password" placeholder="••••••••" />
+                    <input class="input" id="s-cur" name="current_password" type="password" autocomplete="current-password" required />
                   </div>
+                  {% else %}
+                  <p class="span-2 muted text-sm">You sign in with Google or GitHub. Add a password to also log in with your email.</p>
+                  {% endif %}
                   <div class="field">
                     <label class="label" for="s-new">New password</label>
-                    <input class="input" id="s-new" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+                    <input class="input" id="s-new" name="new_password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
                   </div>
                   <div class="field">
                     <label class="label" for="s-confirm">Confirm new password</label>
-                    <input class="input" id="s-confirm" type="password" autocomplete="new-password" placeholder="Repeat new password" />
+                    <input class="input" id="s-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Repeat new password" required />
                   </div>
-                  <div class="full stack gap-4">
-                    <div class="progress"><span style="--v: 66%; --c: var(--yellow)"></span></div>
-                    <span class="hint">Strength: fair — add a symbol to make it stronger.</span>
-                  </div>
+                  <span class="span-2 hint">Other devices are logged out when your password changes.</span>
                 </div>
                 <div class="card-footer">
                   <a class="link text-sm" href="../auth/forgot-password.html" style="margin-right: auto">Forgot your password?</a>
-                  <button class="btn btn-primary btn-sm" type="submit">Update password</button>
+                  <button class="btn btn-primary btn-sm" type="submit">{% if has_password %}Update password{% else %}Set password{% endif %}</button>
                 </div>
               </form>
 
               <div class="card mt-16">
                 <div class="setting-row">
                   <div>
-                    <div class="k">Two-factor authentication</div>
+                    <div class="k row">Two-factor authentication {% if user.totp_enabled %}<span class="badge badge-green">On</span>{% endif %}</div>
                     <div class="d">Require a code from an authenticator app when you log in.</div>
                   </div>
-                  <label class="switch"><input type="checkbox" aria-label="Two-factor authentication" /></label>
+                  {% if user.totp_enabled %}
+                  <a class="btn btn-secondary btn-sm" href="#twofa-disable">Turn off</a>
+                  {% else %}
+                  <button class="btn btn-secondary btn-sm" type="button" data-twofa-setup>Turn on</button>
+                  {% endif %}
                 </div>
               </div>
 
               <div class="card mt-16">
                 <div class="card-header">
                   <div class="card-title">Active sessions</div>
-                  <button class="btn btn-ghost btn-sm" type="button">Log out other sessions</button>
+                  {% if user_sessions|length > 1 %}<button class="btn btn-ghost btn-sm" type="button" data-logout-others>Log out other sessions</button>{% endif %}
                 </div>
+                {% for s in user_sessions %}
                 <div class="setting-row">
                   <div class="row gap-12">
-                    <span class="provider-logo"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+                    {% if "iPhone" in s.device or "Android" in s.device or "iPad" in s.device %}<span class="provider-logo"><svg class="icon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>{% else %}<span class="provider-logo"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>{% endif %}
                     <div>
-                      <div class="k row">Chrome on macOS <span class="badge badge-green">This device</span></div>
-                      <div class="d">Bengaluru, IN · Active now</div>
+                      <div class="k row">{{ s.device }}{% if s.session_key == current_session_key %} <span class="badge badge-green">This device</span>{% endif %}</div>
+                      <div class="d">{{ s.ip_address|default:"Unknown address" }} · {% if s.session_key == current_session_key %}Active now{% else %}Active {{ s.last_seen|timesince }} ago{% endif %} · Signed in {{ s.created_at|date:"M j" }}</div>
                     </div>
                   </div>
+                  {% if s.session_key != current_session_key %}<button class="btn btn-secondary btn-sm" type="button" data-revoke-session="{{ s.pk }}">Revoke</button>{% endif %}
                 </div>
-                <div class="setting-row">
-                  <div class="row gap-12">
-                    <span class="provider-logo"><svg class="icon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
-                    <div>
-                      <div class="k">Safari on iPhone</div>
-                      <div class="d">Bengaluru, IN · 3 hours ago</div>
-                    </div>
-                  </div>
-                  <button class="btn btn-secondary btn-sm" type="button">Revoke</button>
-                </div>
-                <div class="setting-row">
-                  <div class="row gap-12">
-                    <span class="provider-logo"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-                    <div>
-                      <div class="k">Firefox on Windows</div>
-                      <div class="d">Pune, IN · Nov 24</div>
-                    </div>
-                  </div>
-                  <button class="btn btn-secondary btn-sm" type="button">Revoke</button>
-                </div>
+                {% endfor %}
               </div>
             </section>
 
@@ -221,36 +210,36 @@
               <h2 class="h3">Connected accounts</h2>
               <p class="section-desc">Sign in faster with a provider. You can always use your email and password.</p>
               <div class="card">
+                {% for p in providers %}
                 <div class="setting-row">
                   <div class="row gap-12">
-                    <span class="provider-logo"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span>
+                    {% if p.id == "google" %}<span class="provider-logo"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span>{% else %}<span class="provider-logo"><svg viewBox="0 0 24 24"><path fill="#f7f8f8" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>{% endif %}
                     <div>
-                      <div class="k row">Google <span class="badge badge-green">Connected</span></div>
-                      <div class="d">alex@example.com</div>
+                      <div class="k row">{{ p.name }}{% if p.account %} <span class="badge badge-green">Connected</span>{% endif %}</div>
+                      <div class="d">{% if p.account %}{{ p.account.email|default:"Connected" }}{% elif p.configured %}Not connected{% else %}Not set up on this server yet{% endif %}</div>
                     </div>
                   </div>
-                  <button class="btn btn-secondary btn-sm" type="button">Disconnect</button>
+                  {% if p.account %}
+                  <button class="btn btn-secondary btn-sm" type="button" data-disconnect="{{ p.id }}">Disconnect</button>
+                  {% else %}
+                  <a class="btn btn-secondary btn-sm" href="/auth/oauth/{{ p.id }}/start/?connect=1">Connect</a>
+                  {% endif %}
                 </div>
-                <div class="setting-row">
-                  <div class="row gap-12">
-                    <span class="provider-logo"><svg viewBox="0 0 24 24"><path fill="#f7f8f8" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>
-                    <div>
-                      <div class="k">GitHub</div>
-                      <div class="d">Not connected</div>
-                    </div>
-                  </div>
-                  <button class="btn btn-secondary btn-sm" type="button">Connect</button>
-                </div>
+                {% endfor %}
                 <div class="setting-row">
                   <div class="row gap-12">
                     <span class="provider-logo"><svg viewBox="0 0 24 24"><path fill="#f7f8f8" d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.47-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28z"/></svg></span>
                     <div>
                       <div class="k">Apple</div>
-                      <div class="d">Not connected</div>
+                      <div class="d">Coming later</div>
                     </div>
                   </div>
-                  <button class="btn btn-secondary btn-sm" type="button">Connect</button>
+                  <button class="btn btn-secondary btn-sm" type="button" disabled>Connect</button>
                 </div>
+              </div>
+              <div class="alert alert-error mt-16" role="alert" data-page-alert hidden>
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+                <span data-page-alert-text></span>
               </div>
             </section>
 
@@ -368,25 +357,40 @@
 <!-- ============ Change email modal (#change-email) ============ -->
 <div class="modal" id="change-email" role="dialog" aria-modal="true" aria-labelledby="change-email-title">
   <a class="modal-backdrop" href="#account" aria-label="Close"></a>
-  <form class="modal-dialog" action="#">
+  <form class="modal-dialog" id="change-email-form">
     <div class="modal-header">
       <h2 class="h3" id="change-email-title">Change email</h2>
-      <a class="btn btn-ghost btn-icon btn-sm" href="#account" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#account" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
     </div>
     <div class="modal-body stack-lg">
-      <p class="muted">We'll send a verification link to your new address. Your email won't change until you confirm it.</p>
-      <div class="field">
-        <label class="label" for="ce-new">New email</label>
-        <input class="input" id="ce-new" type="email" placeholder="you@example.com" />
-      </div>
+      <div class="alert alert-error" role="alert" data-form-alert hidden>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+                  <span data-form-alert-text></span>
+                </div>
+      <div class="stack-lg" data-step="request">
+        <p class="muted">We'll send a 6-digit code to your new address. Your email won't change until you enter it.</p>
+        <div class="field">
+          <label class="label" for="ce-new">New email</label>
+          <input class="input" id="ce-new" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+      {% if has_password %}
       <div class="field">
         <label class="label" for="ce-pass">Current password</label>
-        <input class="input" id="ce-pass" type="password" placeholder="••••••••" autocomplete="current-password" />
+        <input class="input" id="ce-pass" name="current_password" type="password" autocomplete="current-password" required />
+      </div>
+      {% endif %}
+      </div>
+      <div class="stack-lg" data-step="confirm" hidden>
+        <p class="muted">Enter the code we sent to <b data-new-email></b>.</p>
+        <div class="field">
+          <label class="label" for="ce-code">Code</label>
+          <input class="input mono" id="ce-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
+        </div>
       </div>
     </div>
     <div class="modal-footer">
       <a class="btn btn-ghost" href="#account">Cancel</a>
-      <button class="btn btn-primary" type="submit">Send verification</button>
+      <button class="btn btn-primary" type="submit">Continue</button>
     </div>
   </form>
 </div>
@@ -394,28 +398,96 @@
 <!-- ============ Delete account modal (#delete-account) ============ -->
 <div class="modal" id="delete-account" role="dialog" aria-modal="true" aria-labelledby="delete-account-title">
   <a class="modal-backdrop" href="#danger" aria-label="Close"></a>
-  <form class="modal-dialog" action="#">
+  <form class="modal-dialog" id="delete-account-form">
     <div class="modal-header">
       <h2 class="h3" id="delete-account-title">Delete account?</h2>
-      <a class="btn btn-ghost btn-icon btn-sm" href="#danger" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#danger" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
     </div>
     <div class="modal-body stack-lg">
+      <div class="alert alert-error" role="alert" data-form-alert hidden>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+                  <span data-form-alert-text></span>
+                </div>
       <div class="alert alert-error">
-        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-        <div>This permanently deletes <b>3 timetables</b>, <b>41 blocks</b>, <b>412 tasks</b> and <b>27 attachments</b>. It can't be undone.</div>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <div>This permanently deletes your account and everything in it. It can't be undone.</div>
       </div>
       <div class="field">
         <label class="label" for="da-confirm">Type <span class="mono strong">delete my account</span> to confirm</label>
-        <input class="input" id="da-confirm" placeholder="delete my account" autocomplete="off" />
+        <input class="input" id="da-confirm" name="confirm" placeholder="delete my account" autocomplete="off" required />
       </div>
+      {% if has_password %}
       <div class="field">
-        <label class="label" for="da-pass">Password</label>
-        <input class="input" id="da-pass" type="password" placeholder="••••••••" autocomplete="current-password" />
+        <label class="label" for="da-pass">Current password</label>
+        <input class="input" id="da-pass" name="current_password" type="password" autocomplete="current-password" required />
       </div>
+      {% endif %}
     </div>
     <div class="modal-footer">
       <a class="btn btn-ghost" href="#danger">Cancel</a>
       <button class="btn btn-danger-solid" type="submit">Delete account</button>
+    </div>
+  </form>
+</div>
+
+<!-- ============ Two-factor setup modal (#twofa-setup) ============ -->
+<div class="modal" id="twofa-setup" role="dialog" aria-modal="true" aria-labelledby="twofa-setup-title">
+  <a class="modal-backdrop" href="#security" aria-label="Close"></a>
+  <form class="modal-dialog" id="twofa-setup-form">
+    <div class="modal-header">
+      <h2 class="h3" id="twofa-setup-title">Turn on two-factor authentication</h2>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#security" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    </div>
+    <div class="modal-body stack-lg">
+      <div class="alert alert-error" role="alert" data-form-alert hidden>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+                  <span data-form-alert-text></span>
+                </div>
+      <div class="stack-lg" data-step="scan">
+        <p class="muted">Scan this QR code with an authenticator app (Google Authenticator, 1Password, Authy…), then enter the 6-digit code it shows.</p>
+        <div class="row" style="justify-content: center"><img data-qr alt="QR code for your authenticator app" width="200" height="200" style="border-radius: 8px; background: #fff" /></div>
+        <p class="hint" style="text-align: center">Can't scan? Enter this key: <span class="mono" data-secret style="user-select: all"></span></p>
+        <div class="field">
+          <label class="label" for="tf-code">Code from the app</label>
+          <input class="input mono" id="tf-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
+        </div>
+      </div>
+      <div class="stack-lg" data-step="codes" hidden>
+        <div class="alert alert-success"><span>Two-factor authentication is on.</span></div>
+        <p class="muted">Save these recovery codes somewhere safe. Each one works once if you lose your phone. They won't be shown again.</p>
+        <pre class="mono" data-recovery-codes style="margin: 0; padding: 12px; border: 1px solid var(--border); border-radius: 8px; columns: 2; line-height: 1.9"></pre>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a class="btn btn-ghost" href="#security" data-step="scan">Cancel</a>
+      <button class="btn btn-primary" type="submit" data-step="scan">Turn on</button>
+      <a class="btn btn-primary" href="settings.html#security" data-step="codes" data-reload hidden>Done</a>
+    </div>
+  </form>
+</div>
+
+<!-- ============ Two-factor disable modal (#twofa-disable) ============ -->
+<div class="modal" id="twofa-disable" role="dialog" aria-modal="true" aria-labelledby="twofa-disable-title">
+  <a class="modal-backdrop" href="#security" aria-label="Close"></a>
+  <form class="modal-dialog" id="twofa-disable-form">
+    <div class="modal-header">
+      <h2 class="h3" id="twofa-disable-title">Turn off two-factor authentication</h2>
+      <a class="btn btn-ghost btn-icon btn-sm" href="#security" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    </div>
+    <div class="modal-body stack-lg">
+      <div class="alert alert-error" role="alert" data-form-alert hidden>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+                  <span data-form-alert-text></span>
+                </div>
+      <p class="muted">Enter a code from your authenticator app, or one of your recovery codes.</p>
+      <div class="field">
+        <label class="label" for="td-code">Code</label>
+        <input class="input mono" id="td-code" name="code" autocomplete="one-time-code" placeholder="123456" required />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a class="btn btn-ghost" href="#security">Cancel</a>
+      <button class="btn btn-danger-solid" type="submit">Turn off</button>
     </div>
   </form>
 </div>
@@ -442,5 +514,6 @@
   </div>
 </div>
   <script type="module" src="{% static 'js/app.js' %}"></script>
+  <script type="module" src="{% static 'js/settings.js' %}"></script>
 </body>
 </html>

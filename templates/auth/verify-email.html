@@ -12,7 +12,7 @@
 </head>
 <body class="auth">
   <header class="auth-top">
-    <a class="back-link" href="signup.html"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+    <a class="back-link" href="login.html" data-logout><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
     <a class="logo" href="../index.html" aria-label="Timetable home"><span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h9M5 17h5"/></svg></span></a>
   </header>
 
@@ -21,26 +21,33 @@
       <div class="auth-head">
         <div class="auth-glyph accent"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
         <h1>Check your inbox</h1>
-        <p>We sent a 6-digit code to <b>alex@example.com</b>. Enter it below to verify your account.</p>
+        <p>We sent a 6-digit code to <b>{{ user.email }}</b>. Enter it below to verify your account.</p>
       </div>
 
-      <form class="auth-form" action="../app/index.html" method="get">
+      <form class="auth-form" id="verify-form" method="post">
+        <div class="alert alert-error" role="alert" data-form-alert hidden>
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span data-form-alert-text></span>
+        </div>
         <fieldset class="otp" style="border:0;padding:0;margin:0">
           <legend class="sr-only">Verification code</legend>
-          <input class="input" type="text" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1" />
-          <input class="input" type="text" inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2" />
-          <input class="input" type="text" inputmode="numeric" maxlength="1" value="1" aria-label="Digit 3" />
-          <input class="input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" autofocus />
-          <input class="input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
-          <input class="input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+          <input class="input" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" autofocus />
+          <input class="input" type="text" inputmode="numeric" aria-label="Digit 2" />
+          <input class="input" type="text" inputmode="numeric" aria-label="Digit 3" />
+          <input class="input" type="text" inputmode="numeric" aria-label="Digit 4" />
+          <input class="input" type="text" inputmode="numeric" aria-label="Digit 5" />
+          <input class="input" type="text" inputmode="numeric" aria-label="Digit 6" />
         </fieldset>
         <button class="btn btn-primary btn-block" type="submit">Verify email</button>
       </form>
 
       <div class="stack center" style="gap:6px">
-        <p class="muted text-sm">Didn't get a code? <span class="faint">Resend in <span class="mono">0:42</span></span></p>
-        <!-- When the countdown finishes, swap the span above for: <a class="link" href="verify-email.html">Resend code</a> -->
-        <p class="muted text-sm">Wrong email? <a class="link" href="signup.html">Go back</a></p>
+        <p class="muted text-sm">Didn't get a code?
+          <span class="faint" data-resend-wait>Resend in <span class="mono" data-countdown>1:00</span></span>
+          <button class="link" type="button" data-resend hidden style="background:none;border:0;padding:0;font:inherit;cursor:pointer">Resend code</button>
+        </p>
+        <p class="muted text-sm" data-resend-status hidden></p>
+        <p class="muted text-sm">Wrong email? <a class="link" href="signup.html" data-logout>Log out and sign up again</a></p>
       </div>
     </div>
   </main>
@@ -51,5 +58,6 @@
     <a href="#">Terms</a>
     <a href="#">Help</a>
   </footer>
+  <script type="module" src="{% static 'js/verify-email.js' %}"></script>
 </body>
 </html>

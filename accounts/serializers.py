@@ -10,8 +10,29 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "email", "name", "date_joined"]
+        fields = ["id", "email", "name", "email_verified", "date_joined"]
         read_only_fields = fields
+
+
+class MeSerializer(serializers.ModelSerializer):
+    """The logged-in user's own view of their account. Only `name` is editable."""
+
+    has_password = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = ["id", "email", "name", "initials", "email_verified", "totp_enabled", "has_password", "date_joined"]
+        read_only_fields = ["id", "email", "initials", "email_verified", "totp_enabled", "has_password", "date_joined"]
+
+    def get_has_password(self, user):
+        # False for people who only ever signed in with Google or GitHub.
+        return user.has_usable_password()
+
+    def validate_name(self, value):
+        value = " ".join(value.split())
+        if not value:
+            raise serializers.ValidationError("Enter your name.")
+        return value
 
 
 class SignupSerializer(serializers.Serializer):

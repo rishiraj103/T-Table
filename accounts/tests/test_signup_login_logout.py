@@ -4,8 +4,8 @@ from django.test import TestCase
 from django.urls import reverse
 from rest_framework.test import APIClient
 
-from .models import User
-from .views import REMEMBER_ME_SECONDS
+from accounts.models import User
+from accounts.services import REMEMBER_ME_SECONDS
 
 SIGNUP_URL = reverse("accounts:signup")
 LOGIN_URL = reverse("accounts:login")

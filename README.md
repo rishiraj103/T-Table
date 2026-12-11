@@ -38,16 +38,55 @@ python manage.py migrate
 
 ```
 config/       Django settings and root URLs
-accounts/     Custom User model (email login), admin, auth API
-pages/        Serves the HTML pages in templates/
+accounts/     Users and everything about signing in
+  models.py         User, OneTimeCode, RecoveryCode, SocialAccount, UserSession
+  views.py          Sign up, verify, log in (+2FA), log out, magic link, reset, /me
+  account_views.py  Settings: password, email, sessions, 2FA setup, delete account
+  oauth.py          Sign in with Google / GitHub (OAuth 2.0, by hand)
+  services.py       Emails, finishing a login, checking 2FA codes
+  tests/            One file per area; run with `python manage.py test accounts`
+pages/        Serves the HTML pages in templates/ and blocks app pages for logged-out visitors
 templates/    The site's pages (index.html, auth/, app/, 404.html)
-static/       CSS and images
+static/       CSS, images and the pages' JavaScript (static/js/)
 ```
 
 - **Users** sign in with email; there is no username. The model is `accounts.User`, and passwords are hashed with Argon2.
 - **The API** lives under `/api/`. Every endpoint requires a logged-in user unless it opts out, and login state comes from Django's session cookie.
-- **Emails** print to the terminal running `runserver` during development.
+- **Emails** print to the terminal running `runserver` during development. That's where verification codes and reset and login links appear.
 - **Page URLs** match the template paths: `/auth/login.html` renders `templates/auth/login.html`, so the pages' relative links keep working.
+
+## Authentication
+
+| Feature | How |
+| --- | --- |
+| Sign up | Name, email and password; a 6-digit code is emailed to verify the address. The app is locked until it's verified. |
+| Log in | Email and password, with "keep me signed in for 30 days". 10 attempts per minute per IP. |
+| Magic link | A single-use login link by email, valid for 30 minutes. |
+| Google / GitHub | OAuth 2.0 written out in `accounts/oauth.py`. Needs the client ids in `.env` (see `.env.example`). |
+| Two-factor | Authenticator-app codes (TOTP) plus 10 single-use recovery codes. Applies to every way of logging in. |
+| Forgot password | A single-use reset link valid for 30 minutes; resetting logs out every device. |
+| Settings | Change name, password and email (confirmed by code); see and revoke sessions; connect or disconnect providers; delete the account. |
+
+### API
+
+| Method and path | Who | Does |
+| --- | --- | --- |
+| `POST /api/auth/signup/` | anyone | Create an account and log in |
+| `POST /api/auth/verify-email/` · `…/resend/` | logged in | Check the emailed code · send a new one |
+| `POST /api/auth/login/` · `…/login/2fa/` | anyone | Log in · second step for 2FA accounts |
+| `POST /api/auth/logout/` | anyone | End this session |
+| `POST /api/auth/magic-link/` · `…/magic-link/login/` | anyone | Email a login link · use it |
+| `POST /api/auth/password/forgot/` · `…/reset/check/` · `…/reset/` | anyone | Email a reset link · check it · set the new password |
+| `GET` / `PATCH /api/auth/me/` | logged in | Current user · change name |
+| `POST /api/auth/password/change/` | logged in | Change (or first set) the password |
+| `POST /api/auth/email/change/` · `…/confirm/` | logged in | Email a code to the new address · confirm it |
+| `GET /api/auth/sessions/` · `DELETE …/<id>/` · `POST …/logout-others/` | logged in | List · revoke one · revoke all but this one |
+| `DELETE /api/auth/social/<provider>/` | logged in | Disconnect Google or GitHub |
+| `POST /api/auth/2fa/setup/` · `…/enable/` · `…/disable/` | logged in | QR code · turn on (returns recovery codes) · turn off |
+| `POST /api/auth/account/delete/` | logged in | Delete the account |
+| `GET /auth/oauth/<provider>/start/` · `…/callback/` | anyone | Browser redirects for Google / GitHub |
+
+Every `POST`, `PATCH` and `DELETE` needs the `X-CSRFToken` header (see `static/js/api.js`).
 
 ## Screens
 
